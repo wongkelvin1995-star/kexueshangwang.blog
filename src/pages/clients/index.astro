@@ -1,0 +1,126 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import clients from '@/data/client-metadata.json';
+---
+
+<TopicLayout
+  title="科学上网客户端研究：Clash、Shadowrocket及其他工具 - 科学上网"
+  h1="Network Client Center 客户端研究中心"
+  description="系统梳理8大主流代理客户端、底层内核与VPN工具的项目来源、支持系统、协议兼容性、系统权限与安全边界。"
+  canonicalPath="/clients/"
+  eyebrow="客户端中心"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '客户端中心' }]}
+  subNav={[
+    { label: '客户端研究中心', href: '/clients/', active: true },
+    { label: '工具类型对比', href: '/tools/' },
+    { label: '代理协议百科', href: '/protocols/' },
+    { label: '设备兼容指南', href: '/devices/' },
+  ]}
+>
+  <div class="callout callout-warn">
+    <strong>安全与边界声明：</strong>本中心仅提供软件技术资料与官方项目来源指引，不托管或分发不明第三方安装包，不生成虚假版本号。代理客户端软件本身不包含任何机场订阅或免费节点。
+  </div>
+
+  <div class="clients-grid">
+    {clients.map((c) => (
+      <article class="card card-hover client-card">
+        <div class="client-top">
+          <span class="badge">{c.type}</span>
+          <span class="badge badge-muted">核验：{c.verifiedDate}</span>
+        </div>
+        <h2><a href={c.articleUrl}>{c.name}</a></h2>
+        <dl class="client-dl">
+          <div>
+            <dt>支持系统</dt>
+            <dd>{c.os.join(' · ')}</dd>
+          </div>
+          <div>
+            <dt>支持协议</dt>
+            <dd>{c.protocols.join('、')}</dd>
+          </div>
+          <div>
+            <dt>维护状态</dt>
+            <dd>{c.maintenanceStatus}</dd>
+          </div>
+          <div>
+            <dt>系统权限</dt>
+            <dd>{c.permissions}</dd>
+          </div>
+          <div>
+            <dt>已知限制</dt>
+            <dd>{c.limitations}</dd>
+          </div>
+        </dl>
+        <div class="client-foot">
+          <a href={c.articleUrl} class="btn btn-primary">查看详细研究 →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</TopicLayout>
+
+<style>
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .client-card {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .client-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .client-card h2 {
+    margin: 0;
+    font-size: 1.22rem;
+  }
+  .client-card h2 a {
+    color: var(--ink);
+  }
+  .client-card h2 a:hover {
+    color: var(--primary);
+  }
+  .client-dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .client-dl div {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 8px;
+  }
+  .client-dl dt {
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .client-dl dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  .client-foot {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  @media (max-width: 767px) {
+    .clients-grid {
+      grid-template-columns: 1fr;
+    }
+    .client-card {
+      padding: 18px;
+    }
+    .client-dl div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

@@ -1,0 +1,133 @@
+[
+  {
+    "level": "LEVEL 01",
+    "title": "基础认知",
+    "goal": "理解科学上网、VPN、代理、机场、节点、订阅与IP的基本概念及边界。",
+    "summary": "在安装任何软件或购买服务之前，先分清客户端、订阅服务与底层网络概念，避免把工具软件当成网络服务本身。",
+    "articles": [
+      { "title": "科学上网完整入门：概念、工具及使用前须知", "url": "/articles/complete-beginner-guide/" },
+      { "title": "机场、VPN与代理客户端：三者有何区别？", "url": "/articles/airport-vpn-proxy-differences/" },
+      { "title": "节点、线路、协议与订阅分别是什么意思？", "url": "/articles/node-route-protocol-subscription/" }
+    ],
+    "checklist": [
+      "能区分代理客户端软件与订阅服务商",
+      "了解什么是IP地址、域名与DNS解析",
+      "明白订阅链接属于私人凭证，不可公开分享"
+    ]
+  },
+  {
+    "level": "LEVEL 02",
+    "title": "工具认识",
+    "goal": "认识主流代理客户端（Clash生态、Shadowrocket、v2rayN、sing-box）与VPN工具的差异。",
+    "summary": "不同客户端支持的操作系统、协议与规则格式各不相同，选对工具的前提是确认与自己设备和服务商的兼容性。",
+    "articles": [
+      { "title": "科学上网工具如何选择？需求与功能检查表", "url": "/articles/tool-selection-checklist/" },
+      { "title": "客户端与服务商之间的兼容性如何判断？", "url": "/articles/client-provider-compatibility/" },
+      { "title": "Clash客户端基础知识、功能及使用指南", "url": "/articles/clash-guide/" }
+    ],
+    "checklist": [
+      "知道自己设备对应的官方客户端名称",
+      "确认客户端与服务商提供的订阅格式匹配",
+      "不从不明网盘或第三方修改版链接下载软件"
+    ]
+  },
+  {
+    "level": "LEVEL 03",
+    "title": "设备指南",
+    "goal": "掌握 Windows、macOS、Android 与 iOS 的系统代理机制及权限差异。",
+    "summary": "桌面端与移动端在网络权限、系统代理、TUN虚拟网卡及后台保活机制上存在显著差异。",
+    "articles": [
+      { "title": "Windows系统代理与应用内代理的区别", "url": "/articles/windows-proxy-basics/" },
+      { "title": "macOS网络权限及连接异常检查", "url": "/articles/macos-network-permissions/" },
+      { "title": "Android网络工具安装来源及权限检查", "url": "/articles/android-app-permissions/" },
+      { "title": "iPhone网络配置文件及应用权限知识", "url": "/articles/ios-network-profile/" }
+    ],
+    "checklist": [
+      "理解系统代理与TUN模式在Windows/macOS上的区别",
+      "检查Android应用的后台省电与自启动权限",
+      "了解iOS网络扩展（VPN配置）的授权提示含义"
+    ]
+  },
+  {
+    "level": "LEVEL 04",
+    "title": "网络原理",
+    "goal": "理解 DNS、TCP/UDP、TLS 加密、路由以及直连/中转/专线的基本原理。",
+    "summary": "掌握基础网络传输机制后，能更客观地判断工具宣传话术，并在遇到连接异常时定位大致方向。",
+    "articles": [
+      { "title": "DNS如何参与网络连接？", "url": "/articles/dns-resolution-basics/" },
+      { "title": "TCP、UDP在网络连接中的区别", "url": "/articles/tcp-vs-udp/" },
+      { "title": "直连、中转与专线：基本概念及证据边界", "url": "/articles/direct-relay-dedicated-line/" }
+    ],
+    "checklist": [
+      "了解DNS污染或解析异常对网页打开的影响",
+      "明白游戏与语音通话为何更关注UDP支持",
+      "能区分线路架构宣传与可核实技术证据"
+    ]
+  },
+  {
+    "level": "LEVEL 05",
+    "title": "性能研究",
+    "goal": "正确理解带宽、下载速度、延迟、抖动与丢包，掌握可复现的测试方法。",
+    "summary": "单次测速截图不代表长期体验，学会控制变量才能科学评估连接质量。",
+    "articles": [
+      { "title": "延迟、带宽、抖动与丢包如何理解？", "url": "/articles/latency-bandwidth-jitter-loss/" },
+      { "title": "科学上网速度测试与可复现的测试方法", "url": "/articles/speed-testing/" },
+      { "title": "网络服务稳定性应如何评估？", "url": "/articles/evaluate-network-stability/" }
+    ],
+    "checklist": [
+      "能区分延迟（ms）与带宽（Mbps）对不同任务的影响",
+      "知道测速时需记录时间段、本地运营商与目标节点",
+      "理解晚高峰国际出口拥塞的基本成因"
+    ]
+  },
+  {
+    "level": "LEVEL 06",
+    "title": "故障排查",
+    "goal": "建立分层排查思维，独立处理连接失败、速度慢、掉线与局部应用异常。",
+    "summary": "遇到网络问题时，从本地基础网络、系统时间、客户端状态到远程节点逐层验证，并学会记录可复现信息。",
+    "articles": [
+      { "title": "网络连接失败的分层排查思路", "url": "/articles/connection-failure-checklist/" },
+      { "title": "科学上网速度慢怎么办？网络问题分析", "url": "/articles/slow-network/" },
+      { "title": "为什么网速正常但应用访问仍可能失败？", "url": "/articles/app-connection-issues/" },
+      { "title": "如何记录和复现网络故障以便获得支持？", "url": "/articles/reproducible-network-diagnostics/" }
+    ],
+    "checklist": [
+      "会先检查本地网络与系统时间是否准确",
+      "排查多工具同时开启造成的端口或路由冲突",
+      "向支持人员反馈前懂得对订阅链接和账号信息脱敏"
+    ]
+  },
+  {
+    "level": "LEVEL 07",
+    "title": "隐私安全",
+    "goal": "明确代理工具的安全边界，保护软件来源、订阅凭证与个人账号安全。",
+    "summary": "加密传输不等于绝对匿名，理解工具能保护什么、不能保护什么，比盲目追求技术参数更重要。",
+    "articles": [
+      { "title": "网络代理能保护哪些隐私，又不能保护哪些？", "url": "/articles/proxy-privacy-limits/" },
+      { "title": "如何识别可疑下载链接及不必要的应用权限？", "url": "/articles/download-and-permission-safety/" },
+      { "title": "科学上网订阅链接是什么？管理及安全须知", "url": "/articles/subscription-guide/" }
+    ],
+    "checklist": [
+      "明白代理无法消除浏览器指纹或已登录账号的关联",
+      "不向他人或未知网页粘贴自己的私人订阅URL",
+      "优先从开源官方Release或正规应用商店获取客户端"
+    ]
+  },
+  {
+    "level": "LEVEL 08",
+    "title": "综合应用",
+    "goal": "结合 AI 办公、远程工作、视频流量估算与套餐计费规则做出理性决策。",
+    "summary": "将技术知识落地到实际使用场景与预算管理中，避免为不需要的容量或未核实的长期年付承担过高风险。",
+    "articles": [
+      { "title": "使用AI、视频与网页时如何估算流量？", "url": "/articles/usage-traffic-estimate/" },
+      { "title": "远程办公的网络连接需求与风险", "url": "/articles/remote-work-network-needs/" },
+      { "title": "不同流量计费方式如何影响实际成本？", "url": "/articles/traffic-billing-cost/" },
+      { "title": "2026科学上网购买指南与服务条款检查", "url": "/articles/buying-guide/" }
+    ],
+    "checklist": [
+      "能根据日常任务估算每月大致流量需求",
+      "会使用同口径计算月均成本与理论每GB成本",
+      "购买前已核查付款周期、重置规则与退款条款"
+    ]
+  }
+]

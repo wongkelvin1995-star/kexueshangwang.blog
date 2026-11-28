@@ -1,0 +1,113 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import NetworkCostCalculator from '@/components/NetworkCostCalculator.astro';
+import allPlans from '@/data/historical-plans.json';
+import brands from '@/data/brands.json';
+---
+
+<TopicLayout
+  title="科学上网需要多少钱？套餐、流量与成本分析 - 科学上网"
+  h1="科学上网套餐与成本研究"
+  description="提供交互式套餐成本计算器（Network Cost Calculator），并汇总18家服务商共168条历史公开套餐价格记录，帮助读者以统一口径评估实际使用成本。"
+  canonicalPath="/plans/"
+  eyebrow="成本与套餐"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '套餐研究' }]}
+  subNav={[
+    { label: '套餐与成本计算', href: '/plans/', active: true },
+    { label: '18家品牌档案', href: '/brands/' },
+    { label: '购买避坑清单', href: '/topics/purchase-risk/' },
+  ]}
+>
+  <NetworkCostCalculator />
+
+  <section class="card" style="padding: 24px; margin-bottom: 24px;">
+    <h2>套餐计费口径的核心差异</h2>
+    <p>
+      对比不同服务商的定价时，不能只看页面标注的“最低月费”或“不限时”字样。例如年付套餐折算后的月均价格并非实际月付金额；一次性流量包的总量不按月重置，因此不能乘以12；若节点存在高倍流量倍率（如2x/3x），理论GB单价也会相应上浮。
+    </p>
+    <p style="margin-bottom: 0;">
+      推荐阅读：<a href="/articles/read-service-plan-terms/">如何阅读网络服务的套餐与付款条款？</a> · <a href="/articles/traffic-billing-cost/">不同流量计费方式如何影响实际成本？</a> · <a href="/articles/usage-traffic-estimate/">使用AI、视频与网页时如何估算流量？</a>
+    </p>
+  </section>
+
+  <section class="card" style="padding: 24px;">
+    <h2>168条历史公开套餐价格记录档案</h2>
+    <div class="callout callout-warn">
+      历史公开价格参考，实际价格、流量及购买条件以服务商当前结算页面为准。本表保留所有历史版本与口径冲突记录，不代表当前确认在售套餐。
+    </div>
+
+    <div class="plan-filter-bar">
+      <label for="plan-brand-filter">按品牌筛选：</label>
+      <select id="plan-brand-filter">
+        <option value="all">全部品牌（共 {allPlans.length} 条记录）</option>
+        {brands.map((b) => (
+          <option value={b.slug}>{b.name}（{b.planCount} 条）</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table id="historical-plans-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>整期参考价</th>
+            <th>付款周期</th>
+            <th>标注额度</th>
+            <th>折合月费</th>
+            <th>理论每GB</th>
+            <th>核验状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {allPlans.map((p) => (
+            <tr data-brand={p.brandId}>
+              <td><a href={`/brands/${p.brandId}/`}>{p.brandName}</a></td>
+              <td>{p.planName}</td>
+              <td>{p.priceRaw}</td>
+              <td>{p.billingPeriod}</td>
+              <td>{p.trafficQuota}</td>
+              <td>{p.monthlyEquivalent}</td>
+              <td>{p.costPerGB}</td>
+              <td>
+                <span class:list={['badge', p.verificationStatus === '来源存在冲突' ? 'badge-warn' : 'badge-muted']}>
+                  {p.verificationStatus}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</TopicLayout>
+
+<script>
+  const filterSelect = document.getElementById('plan-brand-filter') as HTMLSelectElement | null;
+  const rows = Array.from(document.querySelectorAll('#historical-plans-table tbody tr')) as HTMLTableRowElement[];
+  filterSelect?.addEventListener('change', () => {
+    const val = filterSelect.value;
+    rows.forEach((tr) => {
+      tr.style.display = val === 'all' || tr.dataset.brand === val ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .plan-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .plan-filter-bar select {
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-size: 0.94rem;
+  }
+</style>

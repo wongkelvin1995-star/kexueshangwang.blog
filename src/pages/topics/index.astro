@@ -1,0 +1,853 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+import ArticleGrid from '@/components/ArticleGrid.astro';
+import brands from '@/data/brands.json';
+
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const articleBySlug = new Map(allArticles.map((a) => [a.data.slug || a.id, a]));
+
+function countRelated(slugs: string[]): number {
+  return slugs.filter((s) => articleBySlug.has(s)).length;
+}
+
+const featuredSlugs = [
+  'complete-beginner-guide',
+  'airport-vpn-proxy-differences',
+  'dns-resolution-basics',
+  'tcp-vs-udp',
+  'latency-bandwidth-jitter-loss',
+  'iepl',
+  'iplc',
+  'evaluate-network-stability',
+  'clash-guide',
+  'proxy-privacy-limits',
+  'connection-failure-checklist',
+  'slow-network',
+];
+
+const featuredArticles = featuredSlugs
+  .map((s) => articleBySlug.get(s))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a))
+  .map((a) => ({
+    title: a.data.title,
+    description: a.data.description,
+    category: a.data.category,
+    categorySlug: a.data.categorySlug,
+    publishedAt: a.data.publishedAt,
+    slug: a.data.slug || a.id,
+  }));
+
+const researchDimensions = [
+  { name: '网络安全与隐私', weight: '20%', desc: '评估传输加密边界、无日志透明度、软件来源校验与凭证隔离。', link: '/articles/proxy-privacy-limits/', linkLabel: '代理隐私边界' },
+  { name: '客户端兼容性', weight: '15%', desc: '核查对主流开源客户端、订阅格式与多操作系统的支持程度。', link: '/articles/client-provider-compatibility/', linkLabel: '兼容性判断' },
+  { name: '网络稳定性', weight: '15%', desc: '关注跨时段可用性、晚高峰丢包率与连接中断恢复表现。', link: '/articles/evaluate-network-stability/', linkLabel: '稳定性评估' },
+  { name: '协议与线路架构', weight: '15%', desc: '分析传输协议特性及直连、中转、专线资料的证据边界。', link: '/articles/direct-relay-dedicated-line/', linkLabel: '线路架构分析' },
+  { name: '实际网络性能', weight: '10%', desc: '依据明确测试时间、运营商与工具的可复现吞吐与延迟记录。', link: '/articles/speed-testing/', linkLabel: '可复现测速' },
+  { name: '使用便利性', weight: '10%', desc: '评估订阅导入流程、文档清晰度及多终端切换上手成本。', link: '/articles/subscription-guide/', linkLabel: '订阅管理指南' },
+  { name: '套餐与长期成本', weight: '10%', desc: '统一折算月均费用、每GB额度成本与重置规则透明度。', link: '/articles/traffic-billing-cost/', linkLabel: '流量计费成本' },
+  { name: '服务及售后支持', weight: '5%', desc: '考察工单反馈渠道、退款与升级条款明确程度。', link: '/articles/read-service-plan-terms/', linkLabel: '套餐条款阅读' },
+];
+
+const learningStages = [
+  { level: '01', title: '基础认知', href: '/beginner/#level-1' },
+  { level: '02', title: '工具认识', href: '/beginner/#level-2' },
+  { level: '03', title: '设备指南', href: '/beginner/#level-3' },
+  { level: '04', title: '网络原理', href: '/beginner/#level-4' },
+  { level: '05', title: '性能研究', href: '/beginner/#level-5' },
+  { level: '06', title: '故障排查', href: '/beginner/#level-6' },
+  { level: '07', title: '隐私安全', href: '/beginner/#level-7' },
+  { level: '08', title: '综合应用', href: '/beginner/#level-8' },
+];
+
+const topicFaqs = [
+  { q: '1. 什么是网络连接稳定性？', a: '连接稳定性指在包含日间低谷与晚间高峰的较长周期内，保持低丢包率、低延迟抖动且不频繁中断的能力，不能仅靠单次测速截图判断。', link: '/articles/evaluate-network-stability/', linkText: '网络服务稳定性应如何评估？' },
+  { q: '2. 网络速度与带宽有什么区别？', a: '带宽代表理论最大信道容量（Mbps），而实际下载速度（吞吐量）受丢包、延迟、服务器负载与本地无线信号等多重因素制约。', link: '/articles/latency-bandwidth-jitter-loss/', linkText: '延迟、带宽、抖动与丢包如何理解？' },
+  { q: '3. 如何理解网络延迟？', a: '延迟（RTT）是数据包往返一次的耗时（ms）。需区分 ICMP Ping、TCP 握手与 HTTP/TLS 真连接延迟，并尊重跨洋光缆的物理延迟下限。', link: '/articles/latency-testing/', linkText: '网络节点延迟如何测试及分析？' },
+  { q: '4. IEPL与IPLC有什么区别？', a: 'IPLC 为传统国际私有租用电路，IEPL 为国际以太网专线。零售宣传中常以此形容跨境低拥塞中转，但普通用户难以独立验证物理独享属性。', link: '/articles/iepl/', linkText: 'IEPL与IPLC专线技术研究' },
+  { q: '5. 全球不同地区节点有什么差异？', a: '香港、台湾近邻延迟低；日本、新加坡兼顾带宽与多数 AI 平台支持；美国、欧洲延迟受物理距离限制较高，但适合对应地区业务。', link: '/articles/hong-kong-nodes/', linkText: '查看地区节点研究' },
+  { q: '6. SS、VLESS与Trojan是什么？', a: '三者均为常见代理传输协议：SS 轻量兼容广，Trojan 依托标准 TLS 伪装，VLESS 无状态且依赖外层 TLS/Reality，对内核版本有不同要求。', link: '/articles/vless-protocol/', linkText: '查看协议技术研究' },
+  { q: '7. 如何选择适合自己的网络客户端？', a: '先确认操作系统（如桌面端 Clash Verge/v2rayN、iOS 端 Shadowrocket），再核对服务商订阅格式与内核协议是否匹配。', link: '/articles/client-provider-compatibility/', linkText: '客户端与服务商兼容性判断' },
+  { q: '8. 为什么网络连接正常但部分应用无法使用？', a: '常见原因包括桌面应用或命令行未读取系统代理、规则分流误判直连、UDP 转发受限或目标平台对出口地区存在风控策略。', link: '/articles/app-connection-issues/', linkText: '为什么网速正常但应用访问仍失败？' },
+  { q: '9. 网络代理是否能够保护全部隐私？', a: '不能。代理仅加密本地到代理节点间的传输链路并隐藏本地 IP，无法消除已登录账号、Cookie、浏览器指纹及服务商侧元数据。', link: '/articles/proxy-privacy-limits/', linkText: '网络代理能保护哪些隐私？' },
+  { q: '10. 购买网络服务之前需要注意什么？', a: '购买前应核对客户端兼容性、流量重置口径、退款条款与设备数限制，首次试错优先选择低门槛月付而非长期大额年付。', link: '/articles/buying-guide/', linkText: '2026科学上网购买指南' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: topicFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="2026科学上网专题研究大全｜网络原理、测速、全球节点与技术指南"
+  description="科学上网2026网络技术专题研究中心，涵盖网络稳定性、测速与性能、全球节点、IEPL与IPLC专线、SS及VLESS协议、客户端兼容、网络安全与连接故障排查，提供系统化的网络技术知识及实用研究指南。"
+  canonicalPath="/topics/"
+  jsonLd={faqSchema}
+>
+  <div class="container topics-hub">
+    <!-- 01. 面包屑导航 -->
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '专题研究' }]} />
+
+    <!-- 02 & 03. 强化后的页面 H1 与核心价值介绍 -->
+    <header class="card research-hero">
+      <div class="rh-eyebrow">NETWORK ONE · RESEARCH CENTER 2026</div>
+      <h1>2026 科学上网网络技术与深度研究中心</h1>
+      <p class="rh-slogan">理解网络原理 · 探索连接技术 · 提升网络使用体验</p>
+
+      <div class="rh-intro">
+        <p>科学上网专题研究中心围绕网络连接、全球节点、传输协议、专业线路、客户端兼容性、网络安全及实际应用需求，建立系统化的网络技术知识体系。</p>
+        <p>从基础网络知识到进阶技术研究，帮助用户深入理解网络连接机制、识别网络问题，并根据自身需求合理选择网络工具与服务。</p>
+        <p>本站通过网络原理解析、可复现测速方法、客户端研究、设备兼容性分析及服务资料整理，为新手用户、技术爱好者、AI办公用户及具有多设备使用需求的读者提供专业、实用的网络知识。</p>
+        <p>我们重视技术原理、资料来源、使用条件与安全边界，不以单次测速结果判断长期网络质量，也不以价格高低直接判断服务品质。</p>
+      </div>
+
+      <!-- 04. 专题研究数据概览 -->
+      <div class="stats-grid" aria-label="专题研究数据概览">
+        <div class="stat-box">
+          <strong>12</strong>
+          <span>个核心研究专题</span>
+        </div>
+        <div class="stat-box">
+          <strong>8</strong>
+          <span>个技术研究维度</span>
+        </div>
+        <div class="stat-box">
+          <strong>7</strong>
+          <span>个节点地区研究方向</span>
+        </div>
+        <div class="stat-box">
+          <strong>{brands.length}</strong>
+          <span>家品牌资料档案</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 05. 可点击专题导航标签 -->
+    <TopicsSubNav currentPath="/topics/" />
+
+    <!-- 06. 十二大核心技术研究专题 -->
+    <section class="topics-twelve" aria-label="十二大核心研究专题">
+      <div class="sec-heading">
+        <h2>十二大核心技术研究专题</h2>
+        <span class="muted">涵盖原理、性能、节点、专线、协议、客户端、设备、安全与场景</span>
+      </div>
+
+      <div class="cards-2col">
+        <!-- 01 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+            <span class="badge">专题 01</span>
+            <span class="badge badge-muted">{countRelated(['peak-hour-network', 'evaluate-network-stability', 'frequent-disconnections'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/topics/stability/">网络稳定性深度研究</a></h3>
+          <p class="t-desc">
+            聚焦连接稳定性的客观定义与影响因素，重点分析<a href="/articles/peak-hour-network/">晚高峰网络</a>拥塞机理、丢包抖动以及<a href="/articles/frequent-disconnections/">频繁掉线</a>排查思路，提供可复现的<a href="/articles/evaluate-network-stability/">网络稳定性测试</a>方法。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/peak-hour-network/" class="kw-tag">晚高峰网络</a>
+            <a href="/articles/evaluate-network-stability/" class="kw-tag">网络稳定性测试</a>
+            <a href="/articles/frequent-disconnections/" class="kw-tag">频繁掉线</a>
+          </div>
+          <a href="/topics/stability/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 02 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="badge">专题 02</span>
+            <span class="badge badge-muted">{countRelated(['speed-testing', 'latency-testing', 'latency-bandwidth-jitter-loss'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/topics/performance/">网络测速与性能研究</a></h3>
+          <p class="t-desc">
+            区分单次峰值与持续吞吐量，规范<a href="/articles/speed-testing/">网络速度测试</a>与<a href="/articles/latency-testing/">网络延迟测试</a>的环境变量记录，深入解析<a href="/articles/latency-bandwidth-jitter-loss/">带宽、延迟、抖动与丢包</a>的工程含义。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/speed-testing/" class="kw-tag">网络速度测试</a>
+            <a href="/articles/latency-testing/" class="kw-tag">网络延迟测试</a>
+            <a href="/articles/latency-bandwidth-jitter-loss/" class="kw-tag">带宽延迟抖动丢包</a>
+          </div>
+          <a href="/topics/performance/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 03 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg></span>
+            <span class="badge">专题 03</span>
+            <span class="badge badge-muted">{countRelated(['hong-kong-nodes', 'japan-nodes', 'singapore-nodes', 'united-states-nodes', 'taiwan-nodes', 'south-korea-nodes', 'europe-nodes'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/topics/nodes/">全球网络节点研究</a></h3>
+          <p class="t-desc">
+            系统研究全球七大主流地区的海缆路由、延迟下限与平台适配条件，覆盖<a href="/articles/hong-kong-nodes/">香港</a>、<a href="/articles/japan-nodes/">日本</a>、<a href="/articles/singapore-nodes/">新加坡</a>、<a href="/articles/united-states-nodes/">美国</a>、<a href="/articles/taiwan-nodes/">台湾</a>、<a href="/articles/south-korea-nodes/">韩国</a>及<a href="/articles/europe-nodes/">欧洲</a>节点特征。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/hong-kong-nodes/" class="kw-tag">香港</a>
+            <a href="/articles/japan-nodes/" class="kw-tag">日本</a>
+            <a href="/articles/singapore-nodes/" class="kw-tag">新加坡</a>
+            <a href="/articles/united-states-nodes/" class="kw-tag">美国</a>
+            <a href="/articles/taiwan-nodes/" class="kw-tag">台湾</a>
+            <a href="/articles/south-korea-nodes/" class="kw-tag">韩国</a>
+          </div>
+          <a href="/topics/nodes/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 04 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
+            <span class="badge">专题 04</span>
+            <span class="badge badge-muted">{countRelated(['iepl', 'iplc', 'direct-relay-dedicated-line'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/topics/dedicated-lines/">IEPL/IPLC专线技术</a></h3>
+          <p class="t-desc">
+            厘清<a href="/articles/direct-relay-dedicated-line/">直连、中转与专线</a>的传输架构差异，剖析<a href="/articles/iepl/">IEPL</a>国际以太网专线与<a href="/articles/iplc/">IPLC</a>国际私有租用线路的技术特点、成本结构与商业宣传核验边界。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/iepl/" class="kw-tag">IEPL</a>
+            <a href="/articles/iplc/" class="kw-tag">IPLC</a>
+            <a href="/articles/direct-relay-dedicated-line/" class="kw-tag">直连中转专线</a>
+          </div>
+          <a href="/topics/dedicated-lines/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 05 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <span class="badge">专题 05</span>
+            <span class="badge badge-muted">{countRelated(['evaluate-network-stability', 'speed-testing', 'tool-selection-checklist'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/topics/reviews/">网络工具测评体系</a></h3>
+          <p class="t-desc">
+            公开 Network Standard 8 八维技术研究框架与六级证据状态分类，坚持透明资料溯源，不输出缺乏实测依据的虚假评分或商业榜单。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/tool-selection-checklist/" class="kw-tag">选型检查表</a>
+            <a href="/articles/evaluate-network-stability/" class="kw-tag">稳定性评估</a>
+            <a href="/articles/speed-testing/" class="kw-tag">测速规范</a>
+          </div>
+          <a href="/topics/reviews/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 06 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+            <span class="badge">专题 06</span>
+            <span class="badge badge-muted">{countRelated(['buying-guide', 'read-service-plan-terms', 'traffic-billing-cost'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/topics/purchase-risk/">购买避坑与服务风险</a></h3>
+          <p class="t-desc">
+            汇总预付款年付风险、流量重置口径冲突、虚假专线宣传与退款限制条款，提供购前交互式核对清单与同口径套餐成本分析。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/buying-guide/" class="kw-tag">购买指南</a>
+            <a href="/articles/read-service-plan-terms/" class="kw-tag">套餐条款</a>
+            <a href="/articles/traffic-billing-cost/" class="kw-tag">流量计费</a>
+          </div>
+          <a href="/topics/purchase-risk/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 07 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span>
+            <span class="badge">专题 07</span>
+            <span class="badge badge-muted">{countRelated(['shadowsocks-protocol', 'vless-protocol', 'trojan-protocol'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/protocols/">网络协议技术百科</a></h3>
+          <p class="t-desc">
+            对比主流代理传输协议的加密机制、开销与客户端内核要求，覆盖 <a href="/articles/shadowsocks-protocol/">SS</a>、<a href="/articles/vless-protocol/">VLESS</a> 与 <a href="/articles/trojan-protocol/">Trojan</a> 以及传统 VPN 协议边界。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/shadowsocks-protocol/" class="kw-tag">SS</a>
+            <a href="/articles/vless-protocol/" class="kw-tag">VLESS</a>
+            <a href="/articles/trojan-protocol/" class="kw-tag">Trojan</a>
+          </div>
+          <a href="/protocols/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 08 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <span class="badge">专题 08</span>
+            <span class="badge badge-muted">{countRelated(['clash-guide', 'clash-verge', 'clash-party', 'clash-meta', 'shadowrocket-guide', 'v2rayn', 'sing-box'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/clients/">客户端与软件研究</a></h3>
+          <p class="t-desc">
+            梳理 <a href="/articles/clash-guide/">Clash</a> 生态与 <a href="/articles/clash-verge/">Clash Verge</a>、<a href="/articles/clash-party/">Clash Party</a>、<a href="/articles/clash-meta/">Clash Meta</a>、<a href="/articles/shadowrocket-guide/">Shadowrocket</a>、<a href="/articles/v2rayn/">v2rayN</a> 及 <a href="/articles/sing-box/">sing-box</a> 的官方来源、系统权限与兼容性。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/clash-guide/" class="kw-tag">Clash</a>
+            <a href="/articles/clash-verge/" class="kw-tag">Clash Verge</a>
+            <a href="/articles/shadowrocket-guide/" class="kw-tag">Shadowrocket</a>
+            <a href="/articles/v2rayn/" class="kw-tag">v2rayN</a>
+            <a href="/articles/sing-box/" class="kw-tag">sing-box</a>
+          </div>
+          <a href="/clients/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 09 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+            <span class="badge">专题 09</span>
+            <span class="badge badge-muted">{countRelated(['windows-proxy-basics', 'macos-network-permissions', 'android-app-permissions', 'ios-network-profile'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/devices/">全平台设备兼容指南</a></h3>
+          <p class="t-desc">
+            针对 <a href="/devices/windows/">Windows</a>、<a href="/devices/macos/">macOS</a>、<a href="/devices/android/">Android</a> 与 <a href="/devices/ios/">iPhone及iOS</a> 四大操作系统，分别解析系统代理、TUN 网卡、网络扩展与后台保活权限差异。
+          </p>
+          <div class="t-tags">
+            <a href="/devices/windows/" class="kw-tag">Windows</a>
+            <a href="/devices/macos/" class="kw-tag">macOS</a>
+            <a href="/devices/android/" class="kw-tag">Android</a>
+            <a href="/devices/ios/" class="kw-tag">iPhone及iOS</a>
+          </div>
+          <a href="/devices/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 10 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="badge">专题 10</span>
+            <span class="badge badge-muted">{countRelated(['proxy-privacy-limits', 'download-and-permission-safety', 'subscription-guide'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/security/">网络安全与隐私保护</a></h3>
+          <p class="t-desc">
+            界定加密代理的隐私保护范围与匿名边界，指导用户核验开源安装包签名、防范越权权限并妥善保护私人订阅链接凭证。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/proxy-privacy-limits/" class="kw-tag">隐私保护边界</a>
+            <a href="/articles/download-and-permission-safety/" class="kw-tag">下载来源安全</a>
+            <a href="/articles/subscription-guide/" class="kw-tag">订阅凭证保护</a>
+          </div>
+          <a href="/security/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 11 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="badge">专题 11</span>
+            <span class="badge badge-muted">{countRelated(['connection-failure-checklist', 'slow-network', 'frequent-disconnections', 'dns-troubleshooting'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/troubleshooting/">网络故障诊断中心</a></h3>
+          <p class="t-desc">
+            提供交互式 Network Doctor 规则排查助手，针对<a href="/articles/connection-failure-checklist/">连接失败</a>、<a href="/articles/slow-network/">速度慢</a>、<a href="/articles/frequent-disconnections/">经常掉线</a>与<a href="/articles/dns-troubleshooting/">DNS异常</a>生成分层排查清单。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/connection-failure-checklist/" class="kw-tag">连接失败</a>
+            <a href="/articles/slow-network/" class="kw-tag">速度慢</a>
+            <a href="/articles/frequent-disconnections/" class="kw-tag">经常掉线</a>
+            <a href="/articles/dns-troubleshooting/" class="kw-tag">DNS异常</a>
+          </div>
+          <a href="/troubleshooting/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+
+        <!-- 12 -->
+        <article class="card t-card">
+          <div class="t-card-head">
+            <span class="t-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+            <span class="badge">专题 12</span>
+            <span class="badge badge-muted">{countRelated(['chatgpt-network', 'claude-network', 'gemini-network', 'netflix-network', 'youtube-network'])} 篇相关文章</span>
+          </div>
+          <h3><a href="/scenarios/">AI与全球网络应用</a></h3>
+          <p class="t-desc">
+            拆解主流国际平台对出口地区、IP 纯净度与持续带宽的实际条件，覆盖 <a href="/articles/chatgpt-network/">ChatGPT</a>、<a href="/articles/claude-network/">Claude</a>、<a href="/articles/gemini-network/">Gemini</a>、以及 <a href="/articles/netflix-network/">Netflix</a> 与 <a href="/articles/youtube-network/">YouTube</a> 4K 场景。
+          </p>
+          <div class="t-tags">
+            <a href="/articles/chatgpt-network/" class="kw-tag">ChatGPT</a>
+            <a href="/articles/claude-network/" class="kw-tag">Claude</a>
+            <a href="/articles/gemini-network/" class="kw-tag">Gemini</a>
+            <a href="/articles/netflix-network/" class="kw-tag">Netflix</a>
+            <a href="/articles/youtube-network/" class="kw-tag">YouTube</a>
+          </div>
+          <a href="/scenarios/" class="t-read-more">阅读完整专题 <span class="arrow">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 07. 精选网络技术研究文章（12篇） -->
+    <ArticleGrid articles={featuredArticles} heading="精选网络技术研究文章" showMoreLink={true} />
+
+    <!-- 08. 八维网络技术研究体系 -->
+    <section class="card hub-section" aria-label="Network Standard 8 八维网络技术研究体系">
+      <h2>Network Standard 8 · 八维网络技术研究体系</h2>
+      <p class="muted">
+        本站采用以下八个研究维度与建议权重整理技术资料与服务档案。权重仅代表研究框架的关注比重，<strong>不作为任何品牌或工具的百分制评分依据</strong>。
+      </p>
+      <div class="dim-grid">
+        {researchDimensions.map((d) => (
+          <div class="dim-card">
+            <div class="dim-top">
+              <strong>{d.name}</strong>
+              <span class="badge">{d.weight}</span>
+            </div>
+            <p class="muted">{d.desc}</p>
+            <a href={d.link} class="dim-link">相关研究：{d.linkLabel} →</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 09. 从零基础到网络技术进阶 -->
+    <section class="card hub-section" aria-label="从零基础到网络技术进阶">
+      <div class="hub-head">
+        <h2>从零基础到网络技术进阶</h2>
+        <a href="/beginner/" class="btn btn-outline">进入八阶段学习路线 →</a>
+      </div>
+      <div class="stage-flow">
+        {learningStages.map((s) => (
+          <a href={s.href} class="stage-pill">
+            <span class="stage-num">LEVEL {s.level}</span>
+            <strong>{s.title}</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 10. 实用网络工具入口 -->
+    <section class="card hub-section" aria-label="实用网络工具入口">
+      <h2>实用网络工具与研究入口</h2>
+      <div class="tools-entry-grid">
+        <a href="/troubleshooting/" class="card-hover tool-entry">
+          <strong>网络诊断工具（Network Doctor）</strong>
+          <span>按系统与故障症状生成分层排查清单</span>
+        </a>
+        <a href="/clients/" class="card-hover tool-entry">
+          <strong>客户端研究中心</strong>
+          <span>8 大主流客户端来源、协议与权限核对</span>
+        </a>
+        <a href="/plans/" class="card-hover tool-entry">
+          <strong>套餐成本计算器</strong>
+          <span>统一口径计算月均价与每 GB 理论成本</span>
+        </a>
+        <a href="/beginner/" class="card-hover tool-entry">
+          <strong>完整入门指南</strong>
+          <span>八阶段系统化学习进度与自检清单</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 11. 专题 FAQ -->
+    <section class="hub-faq" aria-label="专题常见问题解答">
+      <h2>专题研究常见问题（FAQ）</h2>
+      <div class="faq-list">
+        {topicFaqs.map((f) => (
+          <details class="card faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a} <a href={f.link}>延伸阅读：{f.linkText} →</a></p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- 12. 相关栏目导航 -->
+    <section class="card hub-section" aria-label="相关栏目导航">
+      <h2>相关栏目导航</h2>
+      <div class="related-cols">
+        <a href="/wiki/">基础百科</a>
+        <a href="/tools/">工具推荐</a>
+        <a href="/tutorials/">使用教程</a>
+        <a href="/network/">网络原理</a>
+        <a href="/brands/">18家品牌档案</a>
+        <a href="/recommend/">机场推荐指南</a>
+        <a href="/sitemap/">HTML 网站地图</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .topics-hub {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+
+  .research-hero {
+    padding: 32px 36px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F2F8FF 100%);
+    margin-bottom: 12px;
+  }
+
+  .rh-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--primary);
+    background: var(--icon-bg);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .research-hero h1 {
+    font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .rh-slogan {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--cyan);
+    margin-bottom: 18px;
+  }
+
+  .rh-intro {
+    max-width: 900px;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .rh-intro p {
+    margin-bottom: 10px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .stat-box strong {
+    font-size: 1.65rem;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .stat-box span {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .sec-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sec-heading h2 {
+    margin: 0;
+  }
+
+  .cards-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .t-card {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .t-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .t-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .t-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: var(--icon-bg);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .t-card h3 {
+    margin: 0;
+    font-size: 1.22rem;
+  }
+
+  .t-card h3 a {
+    color: var(--ink);
+  }
+
+  .t-card:hover h3 a {
+    color: var(--primary);
+  }
+
+  .t-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .t-desc a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: rgba(8, 116, 238, 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .t-desc a:hover {
+    text-decoration-color: var(--primary);
+  }
+
+  .t-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .kw-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .kw-tag:hover {
+    background: var(--icon-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .t-read-more {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+  }
+
+  .t-read-more .arrow {
+    transition: transform 180ms ease;
+  }
+
+  .t-card:hover .t-read-more .arrow {
+    transform: translateX(4px);
+  }
+
+  .hub-section {
+    padding: 24px 28px;
+    margin-top: 28px;
+  }
+
+  .hub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .hub-head h2 {
+    margin: 0;
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .dim-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dim-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.94rem;
+  }
+
+  .dim-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .dim-link {
+    margin-top: auto;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .stage-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stage-pill {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: var(--ink);
+  }
+
+  .stage-pill:hover {
+    border-color: var(--primary);
+    background: var(--icon-bg);
+  }
+
+  .stage-num {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .tools-entry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .tool-entry {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--ink);
+  }
+
+  .tool-entry strong {
+    font-size: 0.96rem;
+    color: var(--primary);
+  }
+
+  .tool-entry span {
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+
+  .hub-faq {
+    margin-top: 32px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-item {
+    padding: 16px 20px;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+  }
+
+  .related-cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .related-cols a {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--icon-bg);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1023px) {
+    .stats-grid,
+    .dim-grid,
+    .stage-flow,
+    .tools-entry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .research-hero,
+    .hub-section,
+    .t-card {
+      padding: 18px;
+    }
+    .cards-2col,
+    .stats-grid,
+    .dim-grid,
+    .stage-flow,
+    .tools-entry-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

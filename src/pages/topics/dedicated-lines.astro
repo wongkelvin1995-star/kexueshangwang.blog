@@ -1,0 +1,30 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+---
+
+<TopicLayout
+  title="IEPL、IPLC与国际专线技术研究 - 科学上网"
+  h1="IEPL、IPLC 与国际专线技术研究"
+  description="解析直连、国内中转、IPLC（国际私有租用线路）与 IEPL（国际以太网专线）的基本技术概念、成本结构与宣传核验边界。"
+  canonicalPath="/topics/dedicated-lines/"
+  eyebrow="专题研究 04"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题研究', href: '/topics/' }, { label: '专线技术' }]}
+>
+  <TopicsSubNav currentPath="/topics/dedicated-lines/" />
+
+  <div class="card" style="padding: 24px;">
+    <h2><a href="/articles/direct-relay-dedicated-line/">直连、中转与专线</a>的核心区别</h2>
+    <ul>
+      <li><strong>直连线路：</strong>用户设备加密后直接经本地运营商公网出口连接海外目标节点，受公网路由绕行与晚高峰拥塞影响最大。</li>
+      <li><strong>国内中转：</strong>流量先连接国内 BGP 或单线入口服务器，再由中转机转发至海外落地节点，旨在改善特定运营商的跨境路由质量。</li>
+      <li><strong><a href="/articles/iplc/">IPLC</a> / <a href="/articles/iepl/">IEPL</a> 专线：</strong>IPLC 指国际私有租用线路，IEPL 指国际以太网专线。在运营商企业通信领域，它们提供点对点跨境传输以降低公网拥塞影响。</li>
+    </ul>
+    <div class="callout callout-warn">
+      <strong>证据边界提示：</strong>零售代理服务页面上标注的“IEPL/IPLC 专线”多属于服务商宣传口径。普通用户通常无法验证其底层是否真正采购物理独享专线，也不应仅凭“专线”字样推定所有节点全天候零丢包。
+    </div>
+    <p style="margin-bottom: 0;">
+      延伸阅读：<a href="/articles/iepl/">IEPL专线是什么？</a> · <a href="/articles/iplc/">IPLC专线是什么？</a> · <a href="/articles/direct-relay-dedicated-line/">直连、中转与专线：基本概念及证据边界</a> · <a href="/topics/">返回专题研究中心 →</a>
+    </p>
+  </div>
+</TopicLayout>

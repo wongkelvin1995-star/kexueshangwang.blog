@@ -1,0 +1,72 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import NetworkDiagram from '@/components/NetworkDiagram.astro';
+
+const modules = [
+  { name: '网络地址', desc: 'IP、IPv4、IPv6、域名与子网基础概念', link: '/articles/node-route-protocol-subscription/' },
+  { name: '名称解析', desc: 'DNS解析流程、DoH/DoT 与解析异常排查', link: '/articles/dns-resolution-basics/' },
+  { name: '数据传输', desc: 'TCP 可靠连接与 UDP 低开销实时传输差异', link: '/articles/tcp-vs-udp/' },
+  { name: '应用连接', desc: 'HTTP、HTTPS 与浏览器/应用内请求发起过程', link: '/articles/app-connection-issues/' },
+  { name: '安全通信', desc: 'TLS 握手、证书校验与传输层加密边界', link: '/articles/proxy-privacy-limits/' },
+  { name: '网络架构', desc: 'NAT 地址转换、路由表与端口监听机制', link: '/articles/windows-proxy-basics/' },
+  { name: '代理机制', desc: '系统代理、应用内代理、TUN 模式与规则分流', link: '/articles/windows-proxy-basics/' },
+  { name: '网络性能', desc: '延迟、带宽、吞吐量、抖动与丢包率解读', link: '/articles/latency-bandwidth-jitter-loss/' },
+  { name: '网络线路', desc: '直连、中转与专线（IEPL/IPLC）概念及证据边界', link: '/articles/direct-relay-dedicated-line/' },
+  { name: '节点知识', desc: '出口 IP、地区归属、物理路径与节点选择依据', link: '/topics/nodes/' },
+];
+---
+
+<TopicLayout
+  title="科学上网原理：DNS、代理、路由与网络连接 - 科学上网"
+  h1="科学上网技术原理中心"
+  description="通过轻量架构示意图与十大核心技术模块，系统讲解代理转发、DNS解析、TCP/UDP传输、路由分流与线路架构的基础原理。"
+  canonicalPath="/network/"
+  eyebrow="网络原理"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '网络原理' }]}
+  subNav={[
+    { label: '网络原理中心', href: '/network/', active: true },
+    { label: '代理协议百科', href: '/protocols/' },
+    { label: '稳定性研究', href: '/topics/stability/' },
+    { label: '测速与性能', href: '/topics/performance/' },
+    { label: '全球节点研究', href: '/topics/nodes/' },
+  ]}
+>
+  <NetworkDiagram />
+
+  <section class="net-grid">
+    {modules.map((m, idx) => (
+      <a href={m.link} class="card card-hover net-card">
+        <span class="badge">模块 {String(idx + 1).padStart(2, '0')}</span>
+        <h2>{m.name}</h2>
+        <p class="muted">{m.desc}</p>
+      </a>
+    ))}
+  </section>
+</TopicLayout>
+
+<style>
+  .net-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .net-card {
+    padding: 20px;
+    color: var(--ink);
+  }
+  .net-card h2 {
+    margin: 8px 0 6px;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+  .net-card p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 767px) {
+    .net-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

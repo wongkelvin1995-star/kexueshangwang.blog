@@ -1,0 +1,23 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="海外游戏、Steam下载与网络性能指南 - 科学上网"
+  h1="海外游戏与下载网络性能指南"
+  description="区分 Steam 大文件下载对带宽容量的需求与实时联机游戏对延迟、抖动、丢包及 UDP 协议转发的技术要求。"
+  canonicalPath="/scenarios/gaming/"
+  eyebrow="游戏与下载"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用场景', href: '/scenarios/' }, { label: '游戏与下载' }]}
+>
+  <div class="card" style="padding: 24px;">
+    <h2>大文件下载 vs 实时联机游戏</h2>
+    <ul>
+      <li><strong>Steam / 主机游戏下载：</strong>主要消耗下行带宽与月度流量额度（单个大型游戏常达 50–100 GB 以上），需留意服务商套餐流量上限与倍率扣费规则。</li>
+      <li><strong>实时联机游戏：</strong>几乎不消耗大量流量，但对往返延迟（RTT）、延迟抖动（Jitter）、丢包率（Packet Loss）以及 Full-Cone NAT / UDP 转发极为敏感。普通网页代理客户端未必适合直接用于竞技类游戏加速。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      延伸阅读：<a href="/articles/tcp-vs-udp/">TCP、UDP在网络连接中的区别</a> · <a href="/articles/latency-bandwidth-jitter-loss/">延迟、带宽、抖动与丢包如何理解？</a>
+    </p>
+  </div>
+</TopicLayout>

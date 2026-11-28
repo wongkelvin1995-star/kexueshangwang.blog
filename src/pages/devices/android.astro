@@ -1,0 +1,39 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="Android科学上网：客户端、兼容性与权限 - 科学上网"
+  h1="Android 科学上网指南"
+  description="梳理 Android 设备下的 VPNService 接口机制、APK 安装来源与哈希核验、CPU 架构（arm64-v8a）选择以及系统省电杀后台的排查方法。"
+  canonicalPath="/devices/android/"
+  eyebrow="Android 专题"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '设备指南', href: '/devices/' },
+    { label: 'Android' },
+  ]}
+  subNav={[
+    { label: '设备总览', href: '/devices/' },
+    { label: 'Windows', href: '/devices/windows/' },
+    { label: 'macOS', href: '/devices/macos/' },
+    { label: 'Android', href: '/devices/android/', active: true },
+    { label: 'iPhone / iOS', href: '/devices/ios/' },
+  ]}
+>
+  <div class="card" style="padding: 24px; margin-bottom: 20px;">
+    <h2>Android 权限、安装来源与后台保活</h2>
+    <p>
+      Android 操作系统通过标准 <strong>VPNService</strong> 接口允许代理客户端在不获取 Root 权限的前提下接管设备网络流量（并在状态栏显示钥匙或 VPN 图标）。但各手机厂商深度定制系统在后台管理上差异显著。
+    </p>
+    <h3>Android 重点注意事项</h3>
+    <ul>
+      <li><strong>安装来源安全：</strong>Android 支持侧载 APK 安装包，切勿从不明网盘、群聊转发或伪装官网下载“破解版/内置节点版”，应核对开源项目官方 Release 与 SHA256 校验值。</li>
+      <li><strong>多余权限警惕：</strong>正常代理客户端仅需网络访问与 VPNService 权限，若某软件索要通讯录、短信、通话记录或无障碍服务权限，应立即停止安装。</li>
+      <li><strong>锁屏断线排查：</strong>国内主流定制 Android 系统常在锁屏后清理后台进程，需在电池优化设置中将正规客户端设为“无限制”或允许后台运行。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      推荐阅读：<a href="/articles/android-app-permissions/">Android网络工具安装来源及权限检查</a> · <a href="/articles/download-and-permission-safety/">如何识别可疑下载链接及不必要的应用权限？</a>
+    </p>
+  </div>
+</TopicLayout>

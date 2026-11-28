@@ -1,0 +1,77 @@
+---
+const items = [
+  '已核对服务商主入口与跳转域名，不轻信来路不明的群发短链',
+  '已确认套餐付款周期、有效月数与流量重置规则（每月重置 vs 一次性总量）',
+  '已确认自己常用的客户端（如 Clash Verge、Shadowrocket、v2rayN）在支持范围内',
+  '已阅读退款、降档/升级条款，首次试用优先选择低金额月付而非长周期大额年付',
+  '了解加密代理不等于绝对匿名，已将敏感账号与私人订阅链接隔离保护',
+  '已核查客户端软件来源是否为官方开源仓库或正规应用商店，拒绝第三方修改包',
+];
+---
+
+<div class="card checklist-box" id="purchase-checklist">
+  <h3>购买前安全与风险交互式检查清单</h3>
+  <p class="muted">勾选您已核实的项目。检查结果仅作自我核对参考，不构成任何服务绝对安全或不会停运的保证。</p>
+  <ul class="checklist-ul">
+    {items.map((text, idx) => (
+      <li>
+        <label class="checklist-item">
+          <input type="checkbox" class="sec-check" data-idx={idx} />
+          <span>{text}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+  <div id="sec-check-status" class="checklist-status" aria-live="polite">当前已核对 0 / {items.length} 项</div>
+</div>
+
+<script>
+  const checks = Array.from(document.querySelectorAll('.sec-check')) as HTMLInputElement[];
+  const statusEl = document.getElementById('sec-check-status');
+  function updateCheckStatus() {
+    const count = checks.filter((c) => c.checked).length;
+    if (statusEl) {
+      statusEl.textContent = count === checks.length
+        ? `已完成全部 ${checks.length} 项购前核对（仍建议先小额试用并留意条款变更）。`
+        : `当前已核对 ${count} / ${checks.length} 项，建议核实全部项目后再做决策。`;
+    }
+  }
+  checks.forEach((c) => c.addEventListener('change', updateCheckStatus));
+</script>
+
+<style>
+  .checklist-box {
+    padding: 22px;
+    margin: 24px 0;
+  }
+  .checklist-ul {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F5F9;
+    cursor: pointer;
+    font-size: 0.94rem;
+  }
+  .checklist-item input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .checklist-status {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--icon-bg);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+</style>

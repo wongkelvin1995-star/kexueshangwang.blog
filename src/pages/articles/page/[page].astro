@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import ArticleGrid from '@/components/ArticleGrid.astro';
+
+export async function getStaticPaths() {
+  const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+  const sorted = [...allArticles].sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+  const pageSize = 16;
+  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
+
+  const paths = [];
+  for (let p = 2; p <= totalPages; p++) {
+    const start = (p - 1) * pageSize;
+    paths.push({
+      params: { page: String(p) },
+      props: {
+        page: p,
+        totalPages,
+        totalCount: sorted.length,
+        items: sorted.slice(start, start + pageSize).map((a) => ({
+          title: a.data.title,
+          description: a.data.description,
+          category: a.data.category,
+          categorySlug: a.data.categorySlug,
+          publishedAt: a.data.publishedAt,
+          slug: a.data.slug || a.id,
+        })),
+      },
+    });
+  }
+  return paths;
+}
+
+const { page, totalPages, totalCount, items } = Astro.props;
+---
+
+<TopicLayout
+  title={`全部原创文章 - 第 ${page} 页 - 科学上网`}
+  h1={`全部原创文章（第 ${page} 页）`}
+  description={`科学上网原创技术文章索引第 ${page} 页，共 ${totalCount} 篇已发布文章。`}
+  canonicalPath={`/articles/page/${page}/`}
+  eyebrow="原创知识库"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '全部原创文章', href: '/articles/' },
+    { label: `第 ${page} 页` },
+  ]}
+>
+  <ArticleGrid articles={items} heading={`第 ${page} 页文章`} showMoreLink={false} />
+
+  <nav class="pagination" aria-label="文章分页">
+    <a href={page === 2 ? '/articles/' : `/articles/page/${page - 1}/`} class="btn btn-outline">← 上一页</a>
+    <span class="page-info">第 {page} / {totalPages} 页</span>
+    {page < totalPages && (
+      <a href={`/articles/page/${page + 1}/`} class="btn btn-outline">下一页 →</a>
+    )}
+  </nav>
+</TopicLayout>
+
+<style>
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .page-info {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,53 @@
+<figure class="diagram-figure card">
+  <svg viewBox="0 0 760 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="网络代理基础连接模型示意图：用户设备到网络客户端到代理服务端到互联网目标服务">
+    <rect width="760" height="190" rx="10" fill="#F8FAFC" />
+
+    <!-- Step 1 -->
+    <rect x="24" y="48" width="144" height="84" rx="10" fill="#FFFFFF" stroke="#0874EE" stroke-width="1.6" />
+    <text x="96" y="84" text-anchor="middle" fill="#14243B" font-size="14" font-weight="700" font-family="sans-serif">1. 用户设备</text>
+    <text x="96" y="106" text-anchor="middle" fill="#52657A" font-size="11.5" font-family="sans-serif">浏览器 / 应用 / 系统</text>
+
+    <!-- Arrow 1 -->
+    <path d="M174 90 H212" stroke="#00A9C9" stroke-width="2" stroke-dasharray="4 3" />
+    <polygon points="212,85 222,90 212,95" fill="#00A9C9" />
+
+    <!-- Step 2 -->
+    <rect x="226" y="48" width="150" height="84" rx="10" fill="#EDF7FF" stroke="#0874EE" stroke-width="1.6" />
+    <text x="301" y="84" text-anchor="middle" fill="#14243B" font-size="14" font-weight="700" font-family="sans-serif">2. 网络客户端</text>
+    <text x="301" y="106" text-anchor="middle" fill="#52657A" font-size="11.5" font-family="sans-serif">分流规则 + 协议加密</text>
+
+    <!-- Arrow 2 -->
+    <path d="M382 90 H420" stroke="#0874EE" stroke-width="2" />
+    <polygon points="420,85 430,90 420,95" fill="#0874EE" />
+
+    <!-- Step 3 -->
+    <rect x="434" y="48" width="144" height="84" rx="10" fill="#FFFFFF" stroke="#00A9C9" stroke-width="1.6" />
+    <text x="506" y="84" text-anchor="middle" fill="#14243B" font-size="14" font-weight="700" font-family="sans-serif">3. 代理服务端</text>
+    <text x="506" y="106" text-anchor="middle" fill="#52657A" font-size="11.5" font-family="sans-serif">节点解密与流量转发</text>
+
+    <!-- Arrow 3 -->
+    <path d="M584 90 H622" stroke="#10C9B3" stroke-width="2" />
+    <polygon points="622,85 632,90 622,95" fill="#10C9B3" />
+
+    <!-- Step 4 -->
+    <rect x="636" y="48" width="102" height="84" rx="10" fill="#ECFDF5" stroke="#10C9B3" stroke-width="1.6" />
+    <text x="687" y="84" text-anchor="middle" fill="#14243B" font-size="14" font-weight="700" font-family="sans-serif">4. 目标服务</text>
+    <text x="687" y="106" text-anchor="middle" fill="#52657A" font-size="11.5" font-family="sans-serif">网页 / API</text>
+  </svg>
+  <figcaption class="diagram-caption">
+    注：此图为简化技术示意模型（用户设备 → 网络客户端 → 代理服务端 → 互联网目标服务），不代表所有网络工具或VPN拥有完全相同的连接与分流机制。
+  </figcaption>
+</figure>
+
+<style>
+  .diagram-figure {
+    padding: 16px;
+    margin: 20px 0;
+  }
+  .diagram-caption {
+    font-size: 0.84rem;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+</style>

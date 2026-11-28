@@ -1,0 +1,128 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import faqData from '@/data/faq-data.json';
+
+const wikiFaqs = faqData.filter((f) => f.page === 'wiki');
+const concepts = [
+  {
+    q: '1. 科学上网是什么？',
+    a: '在中文网络语境中，“科学上网”是对通过网络代理、VPN或加密隧道改善跨境网络连通性、访问海外学术、开发与国际网络服务的统称。从技术角度看，它涉及域名解析（DNS）、传输协议封装、路由分流以及本地客户端与远程代理节点之间的加密通信。',
+  },
+  {
+    q: '2. VPN 是什么？',
+    a: 'VPN（虚拟专用网络）最初用于企业远程安全接入内网，通过在操作系统创建虚拟网卡并建立加密隧道（如 WireGuard、OpenVPN、IPsec），将设备的大部分或全部网络流量转发至 VPN 网关。传统商业 VPN 通常提供一体化的客户端与账号体系。',
+  },
+  {
+    q: '3. 网络代理（Proxy）是什么？',
+    a: '网络代理处于应用层或传输层（如 HTTP、SOCKS5、Shadowsocks、VLESS、Trojan），客户端依据域名或 IP 规则，仅将需要代理的请求转发给远程代理服务器，其余本地请求保持直连。这种方式在多地区访问与日常分流场景中较为灵活。',
+  },
+  {
+    q: '4. “机场”是什么意思？',
+    a: '“机场”是中文技术社区对提供多地区代理节点订阅服务的第三方服务商的俗称。服务商负责维护远程代理服务器并生成订阅链接；用户需自行在电脑或手机上安装 Clash Verge、Shadowrocket、v2rayN 等代理客户端导入使用。',
+  },
+  {
+    q: '5. 客户端与服务商有什么区别？',
+    a: '代理客户端是纯粹的本地软件工具（多为开源或正规应用商店分发），负责解析规则与加密转发，本身不包含任何网络节点；服务商则提供远程服务器出口与流量额度。混淆两者容易导致误信来源不明的“内置节点破解版”软件。',
+  },
+  {
+    q: '6. 节点是什么？',
+    a: '节点指代位于不同国家或地区的远程代理服务器入口/出口配置。节点名称常标注地区（如香港、日本、新加坡、美国）与线路类型，但节点命名不代表目标网站最终识别的真实出口 IP 归属或稳定解锁能力。',
+  },
+  {
+    q: '7. 网络线路是什么？',
+    a: '网络线路指数据从用户本地运营商出发，经由国内入口、跨境链路到达海外代理节点的传输路径，常见描述包括直连、国内中转以及 IEPL/IPLC 等专线概念。实际表现取决于物理路径、运营商互联与时段拥塞状况。',
+  },
+  {
+    q: '8. 协议是什么？',
+    a: '代理协议规定了客户端与服务端之间如何握手、认证与加密传输数据。常见协议包括 Shadowsocks（SS）、Trojan、VLESS、VMess、Hysteria2 等。不同协议对客户端内核版本有明确兼容要求，安全边界也不完全相同。',
+  },
+  {
+    q: '9. 订阅链接是什么？',
+    a: '订阅链接是一串包含个人身份验证令牌的 HTTPS 地址，客户端通过定时拉取该地址即可同步更新全部节点配置。订阅链接等同于个人账户凭证，切勿公开分享或提交给不可信的在线工具。',
+  },
+  {
+    q: '10. IP、DNS 及域名是什么？',
+    a: 'IP 地址是网络设备的数字通信地址；域名是便于记忆的网站名称；DNS（域名系统）负责把域名翻译成 IP 地址。在跨境访问中，DNS 解析异常或域名分流规则错误是导致网页打不开的常见原因之一。',
+  },
+];
+---
+
+<TopicLayout
+  title="科学上网是什么？基础知识、概念与作用｜科学上网"
+  h1="科学上网是什么？"
+  description="从技术概念与边界出发，系统回答科学上网、VPN、网络代理、机场、客户端、节点、线路、协议、订阅链接与 DNS 等十大基础核心问题。"
+  canonicalPath="/wiki/"
+  eyebrow="基础百科"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '基础百科' }]}
+  subNav={[
+    { label: '基础百科', href: '/wiki/', active: true },
+    { label: '新手入门路线', href: '/beginner/' },
+    { label: '网络原理中心', href: '/network/' },
+    { label: '代理协议百科', href: '/protocols/' },
+  ]}
+>
+  <div class="wiki-grid">
+    {concepts.map((item) => (
+      <article class="card wiki-card">
+        <h2>{item.q}</h2>
+        <p>{item.a}</p>
+      </article>
+    ))}
+  </div>
+
+  <section class="card" style="padding: 24px; margin-top: 28px;">
+    <h2>延伸阅读与系统学习</h2>
+    <p class="muted">
+      掌握基本概念后，建议继续阅读深度入门文章或进入八阶段学习中心建立完整知识框架：
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+      <a href="/articles/complete-beginner-guide/" class="btn btn-primary">科学上网完整入门指南</a>
+      <a href="/articles/airport-vpn-proxy-differences/" class="btn btn-outline">机场、VPN与代理客户端区别</a>
+      <a href="/articles/node-route-protocol-subscription/" class="btn btn-outline">节点、线路、协议与订阅详解</a>
+      <a href="/beginner/" class="btn btn-outline">进入八阶段学习路线</a>
+    </div>
+  </section>
+
+  {wikiFaqs.length > 0 && (
+    <section style="margin-top: 28px;">
+      <h2>百科常见问题</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        {wikiFaqs.map((f) => (
+          <details class="card" style="padding: 16px 20px;">
+            <summary style="font-weight: 700; cursor: pointer;">{f.q}</summary>
+            <p style="margin: 10px 0 0; color: var(--muted);">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+</TopicLayout>
+
+<style>
+  .wiki-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .wiki-card {
+    padding: 22px 24px;
+  }
+  .wiki-card h2 {
+    font-size: 1.12rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .wiki-card p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.72;
+  }
+  @media (max-width: 767px) {
+    .wiki-grid {
+      grid-template-columns: 1fr;
+    }
+    .wiki-card {
+      padding: 18px;
+    }
+  }
+</style>

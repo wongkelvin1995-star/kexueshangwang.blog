@@ -1,0 +1,72 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import brands from '@/data/brands.json';
+---
+
+<TopicLayout
+  title="2026科学上网机场推荐与服务选择指南 - 科学上网"
+  h1="2026科学上网机场推荐与服务选择指南"
+  description="梳理18家服务商的历史公开资料、客户端兼容要点、套餐计费口径与透明选型方法。编辑展示顺序不等于独立实测性能榜。"
+  canonicalPath="/recommend/"
+  eyebrow="服务选型研究"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '机场推荐' }]}
+  subNav={[
+    { label: '机场推荐指南', href: '/recommend/', active: true },
+    { label: '18家品牌档案', href: '/brands/' },
+    { label: '套餐成本计算', href: '/plans/' },
+    { label: '购买避坑清单', href: '/topics/purchase-risk/' },
+  ]}
+>
+  <div class="callout callout-warn">
+    <strong>透明披露与证据边界：</strong>本页展示的 18 家服务商按委托方指定编辑顺序排列（其中飞V与浪网并列第六），<strong>并非第三方实测性能榜或用户满意度排名</strong>。所有价格为 2026-10 至 2026-11 公开历史记录参考；部分推广入口标注 <code>rel="sponsored nofollow"</code>，通过链接购买可能产生佣金。
+  </div>
+
+  <section class="card" style="padding: 24px; margin-bottom: 24px;">
+    <h2>如何理性筛选机场服务？</h2>
+    <p>
+      选择网络订阅服务时，建议优先核对三项硬性条件：第一是<strong>客户端与协议兼容性</strong>，确认自己使用的设备（Windows、macOS、Android、iOS）与对应客户端格式是否受支持；第二是<strong>付款周期与流量重置口径</strong>，首次试用应优先考虑低门槛月付而非长期预付款；第三是<strong>退款与售后条款清晰度</strong>。
+    </p>
+    <p style="margin-bottom: 0;">
+      相关深度指南：<a href="/articles/buying-guide/">2026科学上网购买指南与服务条款检查</a> · <a href="/articles/tool-selection-checklist/">科学上网工具如何选择？需求与功能检查表</a> · <a href="/topics/purchase-risk/">购买避坑与预付款风险清单</a>
+    </p>
+  </section>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>展示顺序</th>
+          <th>编辑名次</th>
+          <th>品牌名称</th>
+          <th>历史价目数</th>
+          <th>协议与线路资料摘要</th>
+          <th>档案详情</th>
+          <th>推广入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {brands.map((b) => (
+          <tr>
+            <td>{String(b.displayOrder).padStart(2, '0')}</td>
+            <td>第 {b.editorialRank} 位{b.editorialRank === 6 ? '（并列）' : ''}</td>
+            <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+            <td>{b.planCount} 条</td>
+            <td style="max-width: 280px;">{b.protocolsSummary}</td>
+            <td><a href={`/brands/${b.slug}/`} class="btn btn-outline" style="min-height: 36px; padding: 4px 12px; font-size: 0.84rem;">查看档案</a></td>
+            <td>
+              <a
+                href={b.affiliateUrl}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                class="btn btn-primary"
+                style="min-height: 36px; padding: 4px 12px; font-size: 0.84rem;"
+              >
+                推广入口 ↗
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</TopicLayout>

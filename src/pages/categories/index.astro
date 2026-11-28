@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import TopicLayout from '@/layouts/TopicLayout.astro';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const catMap = new Map<string, { name: string; slug: string; count: number }>();
+
+for (const a of articles) {
+  const prev = catMap.get(a.data.categorySlug);
+  if (prev) prev.count += 1;
+  else catMap.set(a.data.categorySlug, { name: a.data.category, slug: a.data.categorySlug, count: 1 });
+}
+
+const categories = Array.from(catMap.values());
+---
+
+<TopicLayout
+  title="科学上网文章分类 - 科学上网"
+  h1="文章分类"
+  description="按知识领域分类浏览科学上网原创技术文章与研究资料。"
+  canonicalPath="/categories/"
+  eyebrow="内容发现"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '文章分类' }]}
+  subNav={[
+    { label: '全部文章', href: '/articles/' },
+    { label: '按分类浏览', href: '/categories/', active: true },
+    { label: '按标签浏览', href: '/tags/' },
+    { label: '文章归档', href: '/archives/' },
+  ]}
+>
+  <div class="cat-grid">
+    {categories.map((c) => (
+      <a href={`/categories/${c.slug}/`} class="card card-hover cat-card">
+        <h2>{c.name}</h2>
+        <span class="badge">{c.count} 篇文章</span>
+      </a>
+    ))}
+  </div>
+</TopicLayout>
+
+<style>
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .cat-card {
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cat-card h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  @media (max-width: 767px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

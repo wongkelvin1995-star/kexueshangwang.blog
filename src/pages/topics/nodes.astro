@@ -1,0 +1,79 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+
+const regions = [
+  { name: '香港节点', url: '/articles/hong-kong-nodes/', note: '物理距离华南极近，常规路由延迟较低，但需留意不同运营商三网路径差异及晚高峰拥塞。' },
+  { name: '日本节点', url: '/articles/japan-nodes/', note: '东京与大阪为亚太核心枢纽，国际带宽充沛，适合兼顾常规网页、开发检索与东亚服务。' },
+  { name: '新加坡节点', url: '/articles/singapore-nodes/', note: '东南亚网络枢纽，常用于 AI 工具与跨境办公场景，不同海缆路径延迟差异明显。' },
+  { name: '美国节点', url: '/articles/united-states-nodes/', note: '受跨太平洋物理距离限制，往返延迟天然较高（通常 130ms 以上），但适合美区服务与特定 AI/流媒体。' },
+  { name: '台湾节点', url: '/articles/taiwan-nodes/', note: '地理位置接近东南沿海，适合繁体中文内容访问与部分亚太服务。' },
+  { name: '韩国节点', url: '/articles/south-korea-nodes/', note: '东北亚地区节点，适合韩区服务与部分低延迟亚太连接测试。' },
+  { name: '欧洲节点', url: '/articles/europe-nodes/', note: '亚欧链路距离长且部分路由存在绕行，延迟偏高，主要用于欧洲本地业务或特定合规访问。' },
+];
+---
+
+<TopicLayout
+  title="全球科学上网节点知识与地区网络研究 - 科学上网"
+  h1="全球网络节点研究"
+  description="解析香港、日本、新加坡、美国、台湾、韩国与欧洲等常见节点地区的网络路径、出口IP、延迟变化原因及节点选择依据。"
+  canonicalPath="/topics/nodes/"
+  eyebrow="专题研究 03"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题研究', href: '/topics/' }, { label: '全球节点研究' }]}
+>
+  <TopicsSubNav currentPath="/topics/nodes/" />
+
+  <div class="callout callout-warn">
+    <strong>说明：</strong>节点名称仅代表服务商标注的标签，不保证所有品牌均覆盖全部地区，也不能仅凭地理距离直接推导精确延迟。本站不制作虚假的“实时节点监控地图”。
+  </div>
+
+  <div class="nodes-grid">
+    {regions.map((r) => (
+      <article class="card card-hover node-card">
+        <h2><a href={r.url}>{r.name}</a></h2>
+        <p class="muted">{r.note}</p>
+        <a href={r.url} class="node-more">查看{r.name}研究 →</a>
+      </article>
+    ))}
+  </div>
+
+  <div style="margin-top: 22px;">
+    <a href="/topics/" class="btn btn-outline">← 返回专题研究中心</a>
+  </div>
+</TopicLayout>
+
+<style>
+  .nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .node-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .node-card h2 {
+    font-size: 1.12rem;
+    margin: 0;
+  }
+  .node-card h2 a {
+    color: var(--primary);
+  }
+  .node-card p {
+    margin: 0;
+    font-size: 0.93rem;
+  }
+  .node-more {
+    margin-top: auto;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  @media (max-width: 767px) {
+    .nodes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

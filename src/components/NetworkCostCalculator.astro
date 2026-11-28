@@ -1,0 +1,258 @@
+<div class="card calc-box" id="cost-calculator">
+  <div class="calc-head">
+    <span class="badge">同口径费用评估工具</span>
+    <h2>Network Cost Calculator 套餐成本计算器</h2>
+    <p class="muted">
+      用于按统一口径换算月均成本与理论每 GB 额度成本。默认预填为<strong>计算示例</strong>（120元 / 12个月 / 每月重置100GB），不属于任何真实品牌套餐。
+    </p>
+  </div>
+
+  <div class="calc-grid">
+    <div class="calc-field">
+      <label for="calc-price">整期原价 / 标价</label>
+      <input id="calc-price" type="number" min="0" step="0.01" value="120" />
+    </div>
+    <div class="calc-field">
+      <label for="calc-discount">可选优惠减免金额</label>
+      <input id="calc-discount" type="number" min="0" step="0.01" value="0" />
+    </div>
+    <div class="calc-field">
+      <label for="calc-currency">币种</label>
+      <select id="calc-currency">
+        <option value="CNY" selected>人民币 (¥)</option>
+        <option value="USD">美元 ($)</option>
+        <option value="HKD">港币 (HK$)</option>
+      </select>
+    </div>
+    <div class="calc-field">
+      <label for="calc-months">有效月数（0 或留空表示未知）</label>
+      <input id="calc-months" type="number" min="0" step="1" value="12" />
+    </div>
+    <div class="calc-field">
+      <label for="calc-quota">标注流量额度 (GB)</label>
+      <input id="calc-quota" type="number" min="0" step="1" value="100" />
+    </div>
+    <div class="calc-field">
+      <label for="calc-rule">流量重置规则</label>
+      <select id="calc-rule">
+        <option value="monthly" selected>每月重置</option>
+        <option value="period">整期总流量</option>
+        <option value="onetime">一次性流量包</option>
+        <option value="unlimited">不限量</option>
+        <option value="unknown">重置规则未知</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="calc-actions">
+    <button type="button" id="calc-run" class="btn btn-primary">计算成本</button>
+    <button type="button" id="calc-example" class="btn btn-outline">恢复示例数据</button>
+  </div>
+
+  <div id="calc-output" class="calc-output" aria-live="polite"></div>
+
+  <div class="calc-notes">
+    <p><strong>口径说明：</strong>月均成本 = 整期实付金额 ÷ 有效月数；每月重置总额度 = 每月流量 × 有效月数；每GB成本 = 对应周期实付 ÷ 同周期理论总GB。若流量倍率（如2x/3x节点）或重置规则不明确，理论额度成本不等于实际可传输数据量，未用完的周期流量通常会到期清零。</p>
+  </div>
+</div>
+
+<script>
+  const priceEl = document.getElementById('calc-price') as HTMLInputElement | null;
+  const discountEl = document.getElementById('calc-discount') as HTMLInputElement | null;
+  const currencyEl = document.getElementById('calc-currency') as HTMLSelectElement | null;
+  const monthsEl = document.getElementById('calc-months') as HTMLInputElement | null;
+  const quotaEl = document.getElementById('calc-quota') as HTMLInputElement | null;
+  const ruleEl = document.getElementById('calc-rule') as HTMLSelectElement | null;
+  const outputEl = document.getElementById('calc-output');
+
+  const symbols: Record<string, string> = { CNY: '¥', USD: '$', HKD: 'HK$' };
+
+  function calculate() {
+    if (!priceEl || !discountEl || !currencyEl || !monthsEl || !quotaEl || !ruleEl || !outputEl) return;
+
+    const rawPrice = parseFloat(priceEl.value);
+    const discount = parseFloat(discountEl.value) || 0;
+    const months = parseFloat(monthsEl.value);
+    const quota = parseFloat(quotaEl.value);
+    const rule = ruleEl.value;
+    const sym = symbols[currencyEl.value] || '¥';
+
+    if (isNaN(rawPrice) || rawPrice < 0 || discount < 0 || (!isNaN(months) && months < 0) || (!isNaN(quota) && quota < 0)) {
+      outputEl.innerHTML = `<div class="callout callout-warn">输入异常：金额、月数和流量额度不能为负数，请检查输入值。</div>`;
+      return;
+    }
+
+    const actualPaid = Math.max(0, rawPrice - discount);
+    const hasValidMonths = !isNaN(months) && months > 0;
+    const hasValidQuota = !isNaN(quota) && quota > 0;
+
+    let monthlyCostText = '不计算（有效期未知）';
+    if (rule === 'onetime') {
+      monthlyCostText = hasValidMonths ? `${sym}${(actualPaid / months).toFixed(2)} / 月（按有效月数折算）` : '不适用（一次性流量包）';
+    } else if (hasValidMonths) {
+      monthlyCostText = `${sym}${(actualPaid / months).toFixed(2)} / 月`;
+    }
+
+    let totalQuotaText = '不计算（重置规则未知）';
+    let perGbText = '不计算（口径不足）';
+
+    if (rule === 'unlimited') {
+      totalQuotaText = '不限量（需核查公平使用条款/限速阈值）';
+      perGbText = '不输出固定每GB成本（不限量套餐）';
+    } else if (rule === 'unknown') {
+      totalQuotaText = '不计算（重置规则未知，不擅自乘以月数）';
+      perGbText = '不计算（流量口径不明确）';
+    } else if (rule === 'monthly') {
+      if (hasValidMonths && hasValidQuota) {
+        const total = quota * months;
+        totalQuotaText = `${total} GB（${quota} GB × ${months} 月）`;
+        perGbText = `${sym}${(actualPaid / total).toFixed(3)} / GB`;
+      } else {
+        totalQuotaText = '请填写有效的月数与每月流量额度';
+      }
+    } else if (rule === 'period' || rule === 'onetime') {
+      if (hasValidQuota) {
+        totalQuotaText = `${quota} GB（${rule === 'onetime' ? '一次性总量，不按月累乘' : '整期总流量'}）`;
+        perGbText = `${sym}${(actualPaid / quota).toFixed(3)} / GB`;
+      } else {
+        totalQuotaText = '请填写有效的流量额度';
+      }
+    }
+
+    outputEl.innerHTML = `
+      <div class="calc-results">
+        <div class="res-item">
+          <span class="res-label">整期实际付款</span>
+          <strong class="res-val">${sym}${actualPaid.toFixed(2)}</strong>
+        </div>
+        <div class="res-item">
+          <span class="res-label">折算月均成本</span>
+          <strong class="res-val">${monthlyCostText}</strong>
+        </div>
+        <div class="res-item">
+          <span class="res-label">整期理论可用额度</span>
+          <strong class="res-val">${totalQuotaText}</strong>
+        </div>
+        <div class="res-item">
+          <span class="res-label">每 GB 理论额度成本</span>
+          <strong class="res-val">${perGbText}</strong>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('calc-run')?.addEventListener('click', calculate);
+  [priceEl, discountEl, currencyEl, monthsEl, quotaEl, ruleEl].forEach((el) => {
+    el?.addEventListener('input', calculate);
+    el?.addEventListener('change', calculate);
+  });
+
+  document.getElementById('calc-example')?.addEventListener('click', () => {
+    if (priceEl) priceEl.value = '120';
+    if (discountEl) discountEl.value = '0';
+    if (currencyEl) currencyEl.value = 'CNY';
+    if (monthsEl) monthsEl.value = '12';
+    if (quotaEl) quotaEl.value = '100';
+    if (ruleEl) ruleEl.value = 'monthly';
+    calculate();
+  });
+
+  calculate();
+</script>
+
+<style>
+  .calc-box {
+    padding: 24px;
+    margin: 24px 0;
+  }
+
+  .calc-head h2 {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .calc-field label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .calc-field input,
+  .calc-field select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .calc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .calc-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .res-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .res-label {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .res-val {
+    font-size: 1.08rem;
+    color: var(--primary);
+  }
+
+  .calc-notes {
+    margin-top: 16px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .calc-notes p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (max-width: 767px) {
+    .calc-box {
+      padding: 18px;
+    }
+    .calc-grid,
+    .calc-results {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

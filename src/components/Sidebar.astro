@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import AirportQuickAccess from '@/components/AirportQuickAccess.astro';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+
+const categoryMap = new Map<string, { name: string; slug: string; count: number }>();
+const orderedCategories = [
+  { name: '基础百科', slug: 'wiki' },
+  { name: '工具推荐', slug: 'tools' },
+  { name: '使用教程', slug: 'tutorials' },
+  { name: '设备指南', slug: 'devices' },
+  { name: '网络原理', slug: 'network' },
+  { name: '问题排查', slug: 'troubleshooting' },
+  { name: '网络安全', slug: 'security' },
+  { name: '套餐与场景', slug: 'plans-scenarios' },
+];
+
+for (const c of orderedCategories) {
+  categoryMap.set(c.slug, { ...c, count: 0 });
+}
+
+for (const article of articles) {
+  const existing = categoryMap.get(article.data.categorySlug);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    categoryMap.set(article.data.categorySlug, {
+      name: article.data.category,
+      slug: article.data.categorySlug,
+      count: 1,
+    });
+  }
+}
+
+const categories = Array.from(categoryMap.values()).filter((c) => c.count > 0);
+
+const recommendedReads = [
+  { title: '科学上网完整入门：概念、工具及使用前须知', href: '/articles/complete-beginner-guide/' },
+  { title: '机场、VPN与代理客户端：三者有何区别？', href: '/articles/airport-vpn-proxy-differences/' },
+  { title: '科学上网工具如何选择？需求与功能检查表', href: '/articles/tool-selection-checklist/' },
+  { title: '网络连接失败的分层排查思路', href: '/articles/connection-failure-checklist/' },
+  { title: '网络代理能保护哪些隐私，又不能保护哪些？', href: '/articles/proxy-privacy-limits/' },
+];
+---
+
+<aside class="sidebar" aria-label="侧栏导航与专题推荐">
+  <section class="card sidebar-box">
+    <h2 class="sidebar-title">关于本站</h2>
+    <p class="sidebar-text">
+      科学上网（kexueshangwang.blog）是一个专注网络知识与技术分享的中文博客，系统整理基础概念、工具研究、设备使用指南与问题排查，提供清晰、实用、持续更新的内容。
+    </p>
+    <a href="/about/" class="sidebar-more">了解编辑原则 →</a>
+  </section>
+
+  <section class="card sidebar-box">
+    <h2 class="sidebar-title">推荐阅读</h2>
+    <ul class="sidebar-list">
+      {recommendedReads.map((item) => (
+        <li>
+          <a href={item.href}>{item.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="card sidebar-box">
+    <h2 class="sidebar-title">文章分类</h2>
+    <ul class="category-list">
+      {categories.map((cat) => (
+        <li>
+          <a href={`/categories/${cat.slug}/`}>
+            <span>{cat.name}</span>
+            <span class="cat-count">{cat.count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="card sidebar-box">
+    <h2 class="sidebar-title">推荐专题</h2>
+    <div class="topic-links">
+      <a href="/beginner/" class="topic-pill">
+        <strong>新手完全指南</strong>
+        <span>八阶段学习路线与自检表</span>
+      </a>
+      <a href="/security/" class="topic-pill">
+        <strong>网络安全专题</strong>
+        <span>隐私边界、权限与购买风险</span>
+      </a>
+    </div>
+  </section>
+
+  <AirportQuickAccess />
+</aside>
+
+<style>
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sidebar-box {
+    padding: 18px;
+  }
+
+  .sidebar-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .sidebar-text {
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-more {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .sidebar-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sidebar-list a {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--ink);
+    display: block;
+  }
+
+  .sidebar-list a:hover {
+    color: var(--primary);
+  }
+
+  .category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .category-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+
+  .category-list a:hover {
+    background: var(--icon-bg);
+    color: var(--primary);
+  }
+
+  .cat-count {
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #F1F5F9;
+    color: var(--muted);
+    padding: 1px 8px;
+    border-radius: 999px;
+  }
+
+  .topic-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topic-pill {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  .topic-pill:hover {
+    background: var(--icon-bg);
+    border-color: var(--primary);
+  }
+
+  .topic-pill strong {
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .topic-pill span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="科学上网设备指南：电脑、手机与路由器 - 科学上网"
+  h1="多设备科学上网指南"
+  description="系统整理 Windows、macOS、Android 与 iPhone/iOS 四大操作系统的网络代理机制、权限差异、客户端选择依据与常见连接问题。"
+  canonicalPath="/devices/"
+  eyebrow="设备指南"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '设备指南' }]}
+  subNav={[
+    { label: '设备总览', href: '/devices/', active: true },
+    { label: 'Windows', href: '/devices/windows/' },
+    { label: 'macOS', href: '/devices/macos/' },
+    { label: 'Android', href: '/devices/android/' },
+    { label: 'iPhone / iOS', href: '/devices/ios/' },
+  ]}
+>
+  <div class="dev-grid">
+    <a href="/devices/windows/" class="card card-hover dev-card">
+      <span class="badge">桌面系统</span>
+      <h2>Windows 科学上网指南</h2>
+      <p class="muted">区分 WinINet 系统代理与 TUN 虚拟网卡模式，排查防火墙、杀毒软件拦截与命令行应用不走代理的问题。</p>
+    </a>
+    <a href="/devices/macos/" class="card card-hover dev-card">
+      <span class="badge">Apple 桌面</span>
+      <h2>macOS 科学上网指南</h2>
+      <p class="muted">解析 macOS 网络扩展（Network Extension）、系统代理授权提示、Apple Silicon 兼容性与权限故障检查。</p>
+    </a>
+    <a href="/devices/android/" class="card card-hover dev-card">
+      <span class="badge">移动系统</span>
+      <h2>Android 科学上网指南</h2>
+      <p class="muted">说明 APK 安装来源与签名核验、系统 VPNService 接口权限以及各品牌手机后台省电策略对掉线的影响。</p>
+    </a>
+    <a href="/devices/ios/" class="card card-hover dev-card">
+      <span class="badge">Apple 移动</span>
+      <h2>iPhone / iOS 科学上网指南</h2>
+      <p class="muted">解析 App Store 分发机制、NEPacketTunnelProvider 网络描述文件权限以及与 Android 的核心差异。</p>
+    </a>
+  </div>
+
+  <section class="card" style="padding: 22px 24px; margin-top: 24px;">
+    <h2>多设备共用同一服务的注意事项</h2>
+    <p style="margin-bottom: 0;">
+      在电脑与手机同时使用同一订阅服务时，需核对服务商的<strong>同时在线设备数限制</strong>与<strong>客户端格式兼容性</strong>（例如桌面端 Clash Verge 与移动端 Shadowrocket 各自支持的订阅参数可能不同）。参考文章：<a href="/articles/client-provider-compatibility/">客户端与服务商之间的兼容性如何判断？</a>
+    </p>
+  </section>
+</TopicLayout>
+
+<style>
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .dev-card {
+    padding: 22px 24px;
+    color: var(--ink);
+  }
+  .dev-card h2 {
+    margin: 10px 0 8px;
+    font-size: 1.2rem;
+    color: var(--primary);
+  }
+  .dev-card p {
+    margin: 0;
+    font-size: 0.94rem;
+  }
+  @media (max-width: 767px) {
+    .dev-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

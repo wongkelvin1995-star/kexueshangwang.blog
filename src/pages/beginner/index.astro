@@ -1,0 +1,28 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import LearningPathProgress from '@/components/LearningPathProgress.astro';
+---
+
+<TopicLayout
+  title="科学上网入门指南：从零基础到网络知识进阶 - 科学上网"
+  h1="科学上网新手入门"
+  description="面向零基础读者的系统化学习中心（Network Learning Path），按八个递进阶段梳理基础认知、工具认识、设备权限、网络原理、性能评估、故障排查、隐私安全与综合应用。"
+  canonicalPath="/beginner/"
+  eyebrow="八阶段学习中心"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '新手入门' }]}
+  subNav={[
+    { label: '八阶段学习路线', href: '/beginner/', active: true },
+    { label: '基础百科', href: '/wiki/' },
+    { label: '完整入门长文', href: '/articles/complete-beginner-guide/' },
+    { label: '工具选择检查表', href: '/articles/tool-selection-checklist/' },
+  ]}
+>
+  <section class="card" style="padding: 22px 24px; margin-bottom: 24px;">
+    <h2>开始之前：学习顺序与准备要点</h2>
+    <p>
+      初次接触代理工具与跨境网络配置时，最常见的误区是直接搜索不明来源的“免费安装包”或盲目购买长周期套餐。建议按照下方 <strong>LEVEL 01 至 LEVEL 08</strong> 的顺序逐一了解设备准备、软件来源核验、服务兼容性与隐私边界，勾选每阶段的自检清单即可在本地保存进度。
+    </p>
+  </section>
+
+  <LearningPathProgress />
+</TopicLayout>

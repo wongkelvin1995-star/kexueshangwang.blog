@@ -1,0 +1,292 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+
+const quickTags = [
+  '科学上网', '机场', 'VPN', 'Clash', 'Clash Verge', 'Shadowrocket', '小火箭',
+  'v2rayN', 'sing-box', 'VLESS', 'Trojan', 'SS', 'DNS', 'TCP', 'UDP',
+  'Windows', 'macOS', 'Android', 'iPhone', 'IEPL', 'IPLC', '连接失败',
+  '速度慢', 'ChatGPT', '灵动云', '飞V', '浪网',
+];
+---
+
+<BaseLayout
+  title="站内中文搜索 - 科学上网"
+  description="搜索科学上网原创文章、客户端教程、网络协议、设备指南与18家服务商历史资料档案。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <div class="container search-page">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '站内搜索' }]} />
+
+    <section class="card search-panel">
+      <h1>站内技术资料搜索</h1>
+      <p class="muted">支持中文连续子串、英文大小写、客户端别名、协议名称与品牌名称检索。</p>
+
+      <form id="search-form" class="search-form" role="search">
+        <label for="search-input" class="sr-only">输入搜索关键词</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="例如：Clash Verge、小火箭、VLESS、连接失败、灵动云..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">搜索</button>
+      </form>
+
+      <div id="search-suggestions" class="suggestions-bar" aria-label="常用检索词">
+        <span class="sug-label">常用检索词：</span>
+        {quickTags.map((tag) => (
+          <button type="button" class="sug-chip" data-query={tag}>{tag}</button>
+        ))}
+      </div>
+
+      <div id="search-meta" class="search-meta" aria-live="polite"></div>
+      <div id="search-results" class="search-results"></div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import Fuse from 'fuse.js';
+
+  interface SearchItem {
+    type: string;
+    title: string;
+    url: string;
+    summary: string;
+    category: string;
+    tags: string[];
+    body: string;
+  }
+
+  const inputEl = document.getElementById('search-input') as HTMLInputElement | null;
+  const formEl = document.getElementById('search-form');
+  const metaEl = document.getElementById('search-meta');
+  const resultsEl = document.getElementById('search-results');
+  const chips = Array.from(document.querySelectorAll('.sug-chip')) as HTMLButtonElement[];
+
+  let items: SearchItem[] = [];
+  let fuse: Fuse<SearchItem> | null = null;
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function highlightText(text: string, query: string): string {
+    const safe = escapeHtml(text);
+    const q = query.trim();
+    if (!q) return safe;
+    const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try {
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark>$1</mark>');
+    } catch {
+      return safe;
+    }
+  }
+
+  async function initIndex() {
+    if (items.length > 0) return;
+    const res = await fetch('/search-index.json');
+    const data = await res.json();
+    items = data.items || [];
+    fuse = new Fuse(items, {
+      keys: [
+        { name: 'title', weight: 0.45 },
+        { name: 'tags', weight: 0.3 },
+        { name: 'summary', weight: 0.15 },
+        { name: 'body', weight: 0.1 },
+      ],
+      threshold: 0.38,
+      ignoreLocation: true,
+      minMatchCharLength: 1,
+    });
+  }
+
+  async function runSearch(rawQuery: string) {
+    if (!metaEl || !resultsEl) return;
+    const q = rawQuery.trim();
+    if (!q) {
+      metaEl.textContent = '请输入关键词或点击上方常用检索词开始搜索。';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    await initIndex();
+    const lowerQ = q.toLowerCase();
+
+    // Exact Chinese/English substring match first, then Fuse fuzzy
+    const exactMatches = items.filter((it) => {
+      const haystack = `${it.title} ${it.summary} ${it.tags.join(' ')} ${it.body}`.toLowerCase();
+      return haystack.includes(lowerQ);
+    });
+
+    const fuseMatches = fuse ? fuse.search(q).map((r) => r.item) : [];
+    const seen = new Set<string>();
+    const combined: SearchItem[] = [];
+    for (const it of [...exactMatches, ...fuseMatches]) {
+      if (!seen.has(it.url)) {
+        seen.add(it.url);
+        combined.push(it);
+      }
+    }
+
+    if (combined.length === 0) {
+      metaEl.textContent = `未找到与“${q}”直接匹配的内容。`;
+      resultsEl.innerHTML = `
+        <div class="callout">
+          <strong>未找到匹配结果。</strong>建议尝试更简短的关键词（如 <code>Clash</code>、<code>DNS</code>、<code>Shadowrocket</code>、<code>VPN</code>），或前往 <a href="/sitemap/">HTML 网站地图</a> 浏览全部栏目。
+        </div>
+      `;
+      return;
+    }
+
+    metaEl.textContent = `共找到 ${combined.length} 条与“${q}”相关的结果：`;
+    resultsEl.innerHTML = combined
+      .slice(0, 30)
+      .map(
+        (it) => `
+      <article class="card card-hover sr-card">
+        <div class="sr-top">
+          <span class="badge">${escapeHtml(it.type)}</span>
+          <span class="badge badge-muted">${escapeHtml(it.category)}</span>
+        </div>
+        <h3><a href="${it.url}">${highlightText(it.title, q)}</a></h3>
+        <p>${highlightText(it.summary, q)}</p>
+      </article>
+    `
+      )
+      .join('');
+  }
+
+  formEl?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = inputEl?.value || '';
+    const url = new URL(window.location.href);
+    if (q.trim()) url.searchParams.set('q', q.trim());
+    else url.searchParams.delete('q');
+    window.history.replaceState({}, '', url.toString());
+    runSearch(q);
+  });
+
+  inputEl?.addEventListener('input', () => {
+    runSearch(inputEl.value);
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.query || '';
+      if (inputEl) {
+        inputEl.value = q;
+        inputEl.focus();
+      }
+      runSearch(q);
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q');
+  if (initialQ && inputEl) {
+    inputEl.value = initialQ;
+    runSearch(initialQ);
+  } else {
+    runSearch('');
+  }
+</script>
+
+<style>
+  .search-page {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+  .search-panel {
+    padding: 28px 32px;
+  }
+  .search-form {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0 14px;
+  }
+  .search-form input {
+    flex: 1;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .suggestions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .sug-label {
+    font-size: 0.86rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .sug-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sug-chip:hover {
+    background: var(--icon-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .search-meta {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  :global(.sr-card) {
+    padding: 18px 20px;
+  }
+  :global(.sr-top) {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  :global(.sr-card h3) {
+    margin: 0 0 6px;
+    font-size: 1.12rem;
+  }
+  :global(.sr-card p) {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  :global(.sr-card mark) {
+    background: #DBEAFE;
+    color: var(--blue-deep);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  @media (max-width: 767px) {
+    .search-panel {
+      padding: 18px;
+    }
+    .search-form {
+      flex-direction: column;
+    }
+  }
+</style>

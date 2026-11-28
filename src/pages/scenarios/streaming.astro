@@ -1,0 +1,25 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="Netflix、YouTube及海外流媒体网络指南 - 科学上网"
+  h1="海外流媒体网络需求与流量指南"
+  description="解析 Netflix、YouTube 4K、Disney+ 与 TikTok 对持续吞吐量、出口地区策略、设备兼容性及高分辨率流量消耗的影响。"
+  canonicalPath="/scenarios/streaming/"
+  eyebrow="流媒体场景"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用场景', href: '/scenarios/' }, { label: '流媒体' }]}
+>
+  <div class="card" style="padding: 24px;">
+    <h2>分辨率、码率与流量预算</h2>
+    <p>
+      观看流媒体对单次瞬时延迟不如网页加载敏感，但非常依赖<strong>持续稳定的下载吞吐量</strong>以及<strong>充足的月度流量额度</strong>。例如 1080p 视频每小时约消耗 1.5–3 GB 流量，而 4K HDR 视频每小时可能消耗 7–15 GB 甚至更高。
+    </p>
+    <div class="callout callout-warn">
+      <strong>声明：</strong>流媒体平台（如 Netflix、Disney+）持续更新版权地区识别策略，任何第三方服务均无法承诺永久解锁全地区片库。
+    </div>
+    <p style="margin-bottom: 0;">
+      延伸阅读：<a href="/articles/usage-traffic-estimate/">使用AI、视频与网页时如何估算流量？</a> · <a href="/plans/#cost-calculator">用成本计算器核对大流量套餐</a>
+    </p>
+  </div>
+</TopicLayout>

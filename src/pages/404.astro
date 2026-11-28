@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 科学上网"
+  description="抱歉，您访问的页面不存在或已迁移。可通过站内搜索、基础百科或使用教程继续浏览。"
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <div class="container not-found-wrap">
+    <div class="card not-found-card">
+      <span class="badge">HTTP 404</span>
+      <h1>页面未找到</h1>
+      <p class="muted">
+        您访问的地址可能已变更或不存在。您可以通过以下入口返回或检索相关技术内容：
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/search/" class="btn btn-outline">站内搜索</a>
+        <a href="/wiki/" class="btn btn-outline">基础百科</a>
+        <a href="/tutorials/" class="btn btn-outline">使用教程</a>
+        <a href="/troubleshooting/" class="btn btn-outline">问题排查</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found-wrap {
+    padding: 56px 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .not-found-card {
+    max-width: 640px;
+    width: 100%;
+    padding: 36px;
+    text-align: center;
+  }
+  .not-found-card h1 {
+    margin: 12px 0 10px;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+</style>

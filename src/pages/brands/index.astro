@@ -1,0 +1,21 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import BrandShowcase from '@/components/BrandShowcase.astro';
+---
+
+<TopicLayout
+  title="科学上网机场品牌档案与服务资料索引 - 科学上网"
+  h1="机场品牌档案索引"
+  description="系统收录 18 家服务商的历史公开资料档案，每家保留 36 章原始资料结构与 168 条历史套餐价格记录，明确区分编辑展示顺序与独立实测。"
+  canonicalPath="/brands/"
+  eyebrow="品牌资料库"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '品牌档案' }]}
+  subNav={[
+    { label: '品牌档案总览', href: '/brands/', active: true },
+    { label: '机场推荐指南', href: '/recommend/' },
+    { label: '套餐与成本计算', href: '/plans/' },
+    { label: '购买避坑清单', href: '/topics/purchase-risk/' },
+  ]}
+>
+  <BrandShowcase />
+</TopicLayout>

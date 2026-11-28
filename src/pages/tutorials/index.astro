@@ -1,0 +1,92 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="科学上网教程与多设备使用指南 - 科学上网"
+  h1="科学上网使用教程"
+  description="按客户端软件、操作系统权限、订阅管理与故障排查任务整理的实用教程索引。所有教程均注明适用系统与资料核验边界。"
+  canonicalPath="/tutorials/"
+  eyebrow="使用教程"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用教程' }]}
+  subNav={[
+    { label: '教程总览', href: '/tutorials/', active: true },
+    { label: '客户端中心', href: '/clients/' },
+    { label: '设备指南', href: '/devices/' },
+    { label: '故障排查', href: '/troubleshooting/' },
+  ]}
+>
+  <div class="tut-grid">
+    <section class="card tut-card">
+      <h2>1. 入门与通用配置</h2>
+      <ul>
+        <li><a href="/articles/complete-beginner-guide/">科学上网完整入门：概念、工具及使用前须知</a></li>
+        <li><a href="/articles/subscription-guide/">科学上网订阅链接是什么？管理及安全须知</a></li>
+        <li><a href="/articles/client-provider-compatibility/">客户端与服务商之间的兼容性如何判断？</a></li>
+        <li><a href="/articles/buying-guide/">2026科学上网购买指南与服务条款检查</a></li>
+      </ul>
+    </section>
+
+    <section class="card tut-card">
+      <h2>2. 客户端软件指南</h2>
+      <ul>
+        <li><a href="/articles/clash-guide/">Clash客户端基础知识、功能及使用指南</a></li>
+        <li><a href="/articles/clash-verge/">Clash Verge客户端功能及兼容性指南</a></li>
+        <li><a href="/articles/shadowrocket-guide/">Shadowrocket客户端选择、权限与安全指南</a></li>
+        <li><a href="/articles/v2rayn/">v2rayN客户端功能与版本研究</a></li>
+        <li><a href="/articles/sing-box/">sing-box网络工具及技术原理</a></li>
+      </ul>
+    </section>
+
+    <section class="card tut-card">
+      <h2>3. 操作系统与权限配置</h2>
+      <ul>
+        <li><a href="/articles/windows-proxy-basics/">Windows系统代理与应用内代理的区别</a></li>
+        <li><a href="/articles/macos-network-permissions/">macOS网络权限及连接异常检查</a></li>
+        <li><a href="/articles/android-app-permissions/">Android网络工具安装来源及权限检查</a></li>
+        <li><a href="/articles/ios-network-profile/">iPhone网络配置文件及应用权限知识</a></li>
+      </ul>
+    </section>
+
+    <section class="card tut-card">
+      <h2>4. 测速与故障排查实操</h2>
+      <ul>
+        <li><a href="/articles/speed-testing/">科学上网速度测试与可复现的测试方法</a></li>
+        <li><a href="/articles/connection-failure-checklist/">网络连接失败的分层排查思路</a></li>
+        <li><a href="/articles/slow-network/">科学上网速度慢怎么办？网络问题分析</a></li>
+        <li><a href="/articles/reproducible-network-diagnostics/">如何记录和复现网络故障以便获得支持？</a></li>
+      </ul>
+    </section>
+  </div>
+</TopicLayout>
+
+<style>
+  .tut-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .tut-card {
+    padding: 22px 24px;
+  }
+  .tut-card h2 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .tut-card ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.94rem;
+  }
+  @media (max-width: 767px) {
+    .tut-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

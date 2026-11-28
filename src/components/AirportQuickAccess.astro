@@ -1,0 +1,238 @@
+---
+import brands from '@/data/brands.json';
+---
+
+<section class="aqa-box" aria-label="本站机场专区">
+  <div class="aqa-head">
+    <span class="aqa-eyebrow">AIRPORT QUICK ACCESS</span>
+    <h2 class="aqa-title">本站机场专区</h2>
+    <p class="aqa-subtitle">精选机场品牌 · 快捷注册入口</p>
+    <p class="aqa-intro">
+      浏览本站收录的机场品牌，直接进入对应品牌注册页面。通过本站提供的推广入口购买套餐及订阅，本站不额外收取任何费用。
+    </p>
+  </div>
+
+  <ul class="aqa-list" id="aqa-brand-list">
+    {brands.map((b, idx) => {
+      const isTop3 = idx < 3;
+      const isExtraMobile = idx >= 6;
+      return (
+        <li class:list={['aqa-item', { 'aqa-mobile-extra': isExtraMobile }]}>
+          <a
+            href={b.affiliateUrl}
+            target="_blank"
+            rel="sponsored nofollow noopener noreferrer"
+            class="aqa-row"
+            title={`前往 ${b.name} 专属推广注册入口`}
+          >
+            <span class:list={['aqa-num', { 'aqa-num-top': isTop3 }]}>
+              {String(b.displayOrder).padStart(2, '0')}
+            </span>
+            <span class="aqa-name">{b.name}</span>
+            <span class="aqa-cta">
+              <span>立即注册</span>
+              <span class="aqa-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+
+  <button type="button" id="aqa-mobile-toggle" class="aqa-mobile-btn" aria-expanded="false">
+    展开全部 {brands.length} 家机场
+  </button>
+
+  <div class="aqa-disclosure">
+    <p>
+      通过本站提供的机场品牌入口注册、购买套餐及开通订阅，本站不会向用户额外收取任何平台费、服务费或中介费。部分链接包含商业推广关系，实际价格与活动以品牌结算页为准。
+    </p>
+    <a href="/disclosure/" class="aqa-disc-link">查看推广关系披露 →</a>
+  </div>
+</section>
+
+<script>
+  const toggleBtn = document.getElementById('aqa-mobile-toggle');
+  const listEl = document.getElementById('aqa-brand-list');
+  if (toggleBtn && listEl) {
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      const next = !expanded;
+      listEl.classList.toggle('aqa-expanded', next);
+      toggleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      toggleBtn.textContent = next ? '收起部分机场（保留前6家）' : '展开全部 18 家机场';
+    });
+  }
+</script>
+
+<style>
+  .aqa-box {
+    background: #FFFFFF;
+    border: 1px solid #DCE5F0;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+    max-height: calc(100vh - var(--header-height) - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .aqa-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #0877E8;
+    background: #EDF7FF;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .aqa-title {
+    margin: 0 0 4px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #10243D;
+  }
+
+  .aqa-subtitle {
+    margin: 0 0 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #0877E8;
+  }
+
+  .aqa-intro {
+    margin: 0 0 12px;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .aqa-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #E8EEF5;
+  }
+
+  .aqa-item {
+    border-bottom: 1px solid #E8EEF5;
+  }
+
+  .aqa-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 6px 8px;
+    color: #10243D;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .aqa-row:hover {
+    background-color: #EDF7FF;
+    color: #0877E8;
+  }
+
+  .aqa-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: #F1F5F9;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .aqa-num-top {
+    background: #E6F2FF;
+    color: #0877E8;
+  }
+
+  .aqa-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .aqa-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0877E8;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .aqa-mobile-btn {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #DCE5F0;
+    background: #F8FAFC;
+    color: #0877E8;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .aqa-mobile-btn:hover {
+    background: #EDF7FF;
+    border-color: #0877E8;
+  }
+
+  .aqa-disclosure {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #DCE5F0;
+    font-size: 0.76rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .aqa-disclosure p {
+    margin: 0 0 6px;
+    color: var(--muted);
+  }
+
+  .aqa-disc-link {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0877E8;
+  }
+
+  @media (max-width: 1023px) {
+    .aqa-box {
+      position: static;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .aqa-list:not(.aqa-expanded) .aqa-mobile-extra {
+      display: none;
+    }
+
+    .aqa-mobile-btn {
+      display: block;
+    }
+  }
+</style>

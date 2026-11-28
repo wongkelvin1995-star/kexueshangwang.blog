@@ -1,0 +1,64 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+
+const dimensions = [
+  { name: '网络安全与隐私', weight: '20%', basis: '传输加密、日志政策透明度、凭证隔离与权限最小化' },
+  { name: '客户端兼容性', weight: '15%', basis: '对主流开源客户端、订阅格式及多操作系统的支持度' },
+  { name: '网络稳定性', weight: '15%', basis: '跨时段可用性、丢包率与异常恢复记录' },
+  { name: '协议与线路架构', weight: '15%', basis: '传输协议生态及已核实的链路资料（区分宣传与实证）' },
+  { name: '实际网络性能', weight: '10%', basis: '具备明确测试条件与时段的可复现吞吐量及延迟数据' },
+  { name: '使用便利性', weight: '10%', basis: '订阅导入流程、文档清晰度与多端配置门槛' },
+  { name: '套餐与长期成本', weight: '10%', basis: '同口径月均价、每GB成本与重置规则透明度' },
+  { name: '服务及售后支持', weight: '5%', basis: '工单响应渠道、退款与升级条款明确程度' },
+];
+---
+
+<TopicLayout
+  title="科学上网工具测评方法与资料研究 - 科学上网"
+  h1="Network Standard 8 八维技术研究体系"
+  description="公开科学上网（NETWORK ONE）的独立研究标准、八大评估维度权重框架与六级证据分类规范。"
+  canonicalPath="/topics/reviews/"
+  eyebrow="专题研究 05"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题研究', href: '/topics/' }, { label: '测评方法' }]}
+>
+  <TopicsSubNav currentPath="/topics/reviews/" />
+
+  <div class="callout callout-warn">
+    <strong>透明原则：</strong>当前权重仅为研究框架；在缺乏足够可比实测数据时，本站<strong>不输出品牌百分制评分、星级或虚假推荐指数</strong>，未知项目不自动记为零分或满分，推广佣金不作为任何安全性或性能证据。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>技术研究维度</th>
+          <th>建议权重</th>
+          <th>判断依据与核查重点</th>
+        </tr>
+      </thead>
+      <tbody>
+        {dimensions.map((d) => (
+          <tr>
+            <td><strong>{d.name}</strong></td>
+            <td>{d.weight}</td>
+            <td>{d.basis}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="card" style="padding: 22px 24px; margin-top: 24px;">
+    <h2>六类证据状态分级</h2>
+    <ul style="margin: 0 0 14px; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px;">
+      <li><strong>已有资料支持：</strong>具备可追溯的官方文档或公开技术说明。</li>
+      <li><strong>历史公开记录：</strong>对应特定历史检索日期的公开套餐或参数记录。</li>
+      <li><strong>服务商声明：</strong>来自品牌自身公开页面或客服答复的说明。</li>
+      <li><strong>实际测试记录：</strong>具有明确时间、地区、运营商、设备与方法的结果。</li>
+      <li><strong>来源存在冲突：</strong>不同公开资料之间存在口径差异，予以并列标注。</li>
+      <li><strong>资料有限：</strong>现有公开信息不足以形成确定结论。</li>
+    </ul>
+    <a href="/topics/" class="btn btn-outline">← 返回专题研究中心</a>
+  </section>
+</TopicLayout>

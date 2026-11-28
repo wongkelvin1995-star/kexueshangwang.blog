@@ -1,0 +1,74 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const items = [
+  { label: '专题总览', href: '/topics/' },
+  { label: '稳定性', href: '/topics/stability/' },
+  { label: '测速与性能', href: '/topics/performance/' },
+  { label: '全球节点', href: '/topics/nodes/' },
+  { label: '专线技术', href: '/topics/dedicated-lines/' },
+  { label: '测评方法', href: '/topics/reviews/' },
+  { label: '购买风险', href: '/topics/purchase-risk/' },
+  { label: '网络协议', href: '/protocols/' },
+  { label: '客户端研究', href: '/clients/' },
+  { label: '设备兼容', href: '/devices/' },
+  { label: '网络安全', href: '/security/' },
+  { label: '问题排查', href: '/troubleshooting/' },
+  { label: '应用场景', href: '/scenarios/' },
+];
+---
+
+<nav class="topics-subnav" aria-label="专题研究导航标签">
+  {items.map((item) => {
+    const active = currentPath === item.href;
+    return (
+      <a
+        href={item.href}
+        class:list={['t-nav-pill', { active }]}
+        aria-current={active ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .topics-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 24px;
+  }
+
+  .t-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .t-nav-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--icon-bg);
+  }
+
+  .t-nav-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="科学上网协议百科：SS、VLESS与Trojan - 科学上网"
+  h1="网络代理协议百科"
+  description="客观对比 Shadowsocks（SS）、VLESS、Trojan 与传统 VPN 协议的技术特征、加密机制、客户端兼容关系及安全边界。"
+  canonicalPath="/protocols/"
+  eyebrow="网络协议"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '网络协议' }]}
+  subNav={[
+    { label: '代理协议百科', href: '/protocols/', active: true },
+    { label: '网络原理中心', href: '/network/' },
+    { label: '客户端研究中心', href: '/clients/' },
+  ]}
+>
+  <div class="callout callout-warn">
+    <strong>技术声明：</strong>不同代理协议的加密能力、特征伪装机制与客户端内核要求并不相同，不能将理论协议特性直接当作某个具体服务商的实际性能或安全性证明。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>协议名称</th>
+          <th>传输与加密机制</th>
+          <th>客户端内核要求</th>
+          <th>主要技术特点与注意边界</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Shadowsocks (SS)</strong></td>
+          <td>SOCKS5 衍生轻量加密代理（AEAD 加密套件）</td>
+          <td>Clash、Shadowrocket、v2rayN、sing-box 等广泛支持</td>
+          <td>协议开销小、兼容性极广；早期的非 AEAD 加密方式已不建议使用。</td>
+        </tr>
+        <tr>
+          <td><strong>Trojan</strong></td>
+          <td>依托标准 TLS 1.2/1.3 加密通道封装代理流量</td>
+          <td>Mihomo、Shadowrocket、sing-box、v2rayN</td>
+          <td>在传输特征上贴近常规 HTTPS 流量，依赖服务端有效域名与 TLS 证书配置。</td>
+        </tr>
+        <tr>
+          <td><strong>VLESS</strong></td>
+          <td>无状态轻量协议，常配合 TLS 或 Reality 传输层</td>
+          <td>Xray-core、Mihomo、sing-box、Shadowrocket（需对应版本）</td>
+          <td>自身不重复加密，加密依赖外层 TLS/Reality；旧版原版 Clash 内核不支持。</td>
+        </tr>
+        <tr>
+          <td><strong>WireGuard / OpenVPN</strong></td>
+          <td>操作系统级三层虚拟网卡加密隧道协议</td>
+          <td>官方 WireGuard / OpenVPN 客户端或支持内核</td>
+          <td>传统 VPN 常用协议，适合全系统隧道或内网互联，在跨境环境中特征相对明显。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="card" style="padding: 22px 24px; margin-top: 24px;">
+    <h2>延伸阅读</h2>
+    <ul style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px;">
+      <li><a href="/articles/shadowsocks-protocol/">Shadowsocks（SS）协议的技术特点</a></li>
+      <li><a href="/articles/vless-protocol/">VLESS 协议原理及兼容性知识</a></li>
+      <li><a href="/articles/trojan-protocol/">Trojan 协议基础知识及安全边界</a></li>
+      <li><a href="/articles/node-route-protocol-subscription/">节点、线路、协议与订阅分别是什么意思？</a></li>
+      <li><a href="/articles/client-provider-compatibility/">客户端与服务商之间的兼容性如何判断？</a></li>
+      <li><a href="/topics/">返回 2026 网络技术专题研究中心 →</a></li>
+    </ul>
+  </section>
+</TopicLayout>

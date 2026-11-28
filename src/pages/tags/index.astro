@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const tagMap = new Map<string, number>();
+for (const a of articles) {
+  for (const t of a.data.tags) {
+    tagMap.set(t, (tagMap.get(t) || 0) + 1);
+  }
+}
+const tags = Array.from(tagMap.entries()).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout
+  title="科学上网文章标签 - 科学上网"
+  description="按技术标签索引科学上网原创文章。"
+  canonicalPath="/tags/"
+  noindex={true}
+>
+  <div class="container" style="padding: 28px 16px 48px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '文章标签' }]} />
+    <div class="card" style="padding: 28px;">
+      <h1>文章标签</h1>
+      <p class="muted">按具体技术名词与设备标签快速检索相关文章（本聚合页设置 noindex 以避免重复索引）。</p>
+      <div class="tag-cloud">
+        {tags.map(([tag, count]) => (
+          <a href={`/tags/${encodeURIComponent(tag.toLowerCase().replace(/\s+/g, '-'))}/`} class="tag-pill">
+            {tag} <span>({count})</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .tag-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+  .tag-pill:hover {
+    background: var(--icon-bg);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+</style>

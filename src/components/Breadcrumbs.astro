@@ -1,0 +1,81 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const siteUrl = 'https://kexueshangwang.blog';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: `${siteUrl}${item.href}` } : {}),
+  })),
+};
+---
+
+<nav class="breadcrumbs" aria-label="面包屑导航">
+  <ol>
+    {items.map((item, idx) => (
+      <li>
+        {item.href && idx < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<style>
+  .breadcrumbs {
+    margin-bottom: 16px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumbs li + li::before {
+    content: "/";
+    color: #94A3B8;
+  }
+
+  .breadcrumbs a {
+    color: var(--muted);
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--primary);
+  }
+
+  .breadcrumbs span[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+</style>

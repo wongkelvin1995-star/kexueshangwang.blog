@@ -1,0 +1,24 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="海外办公与跨境工作网络需求研究 - 科学上网"
+  h1="海外办公与跨境工作网络需求研究"
+  description="分析远程办公、跨境电商、外贸沟通、在线视频会议及 GitHub 开发协作对网络稳定性、独立性及数据安全的具体要求。"
+  canonicalPath="/scenarios/work/"
+  eyebrow="海外办公"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用场景', href: '/scenarios/' }, { label: '海外办公' }]}
+>
+  <div class="card" style="padding: 24px;">
+    <h2>办公场景的三大网络痛点</h2>
+    <ul>
+      <li><strong>实时音视频会议（Zoom / Teams / Meet）：</strong>高度依赖双向低抖动与低丢包率，UDP 转发异常常导致声音断续或画面卡顿。</li>
+      <li><strong>开发工具与命令行（Git / npm / Docker）：</strong>许多 CLI 工具默认不读取 Windows/macOS 系统代理，需正确配置环境变量或启用 TUN 模式。</li>
+      <li><strong>跨境电商与外贸多账号风控：</strong>公共共享机场节点 IP 频繁变动，不适合对登录环境稳定性要求极高的电商店铺后台。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      延伸阅读：<a href="/articles/remote-work-network-needs/">远程办公的网络连接需求与风险</a> · <a href="/articles/windows-proxy-basics/">Windows系统代理与应用内代理的区别</a>
+    </p>
+  </div>
+</TopicLayout>

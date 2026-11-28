@@ -1,0 +1,128 @@
+[
+  {
+    "displayOrder": 1,
+    "editorialRank": 1,
+    "brandId": "lingdongyun",
+    "brandName": "灵动云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 2,
+    "editorialRank": 2,
+    "brandId": "twilight",
+    "brandName": "暮光加速",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 3,
+    "editorialRank": 3,
+    "brandId": "breezenet",
+    "brandName": "微风网络",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 4,
+    "editorialRank": 4,
+    "brandId": "flycat",
+    "brandName": "飞猫云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 5,
+    "editorialRank": 5,
+    "brandId": "dalaoyun",
+    "brandName": "大佬云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 6,
+    "editorialRank": 6,
+    "brandId": "flyv",
+    "brandName": "飞V",
+    "note": "与浪网/飞V并列第六（委托方指定展示顺序）"
+  },
+  {
+    "displayOrder": 7,
+    "editorialRank": 6,
+    "brandId": "wavenet",
+    "brandName": "浪网",
+    "note": "与浪网/飞V并列第六（委托方指定展示顺序）"
+  },
+  {
+    "displayOrder": 8,
+    "editorialRank": 7,
+    "brandId": "invisible",
+    "brandName": "隐形人",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 9,
+    "editorialRank": 8,
+    "brandId": "laddercloud",
+    "brandName": "梯子云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 10,
+    "editorialRank": 9,
+    "brandId": "worryfree",
+    "brandName": "无忧连接",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 11,
+    "editorialRank": 10,
+    "brandId": "firefly",
+    "brandName": "Firefly",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 12,
+    "editorialRank": 11,
+    "brandId": "globalcloud",
+    "brandName": "全球云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 13,
+    "editorialRank": 12,
+    "brandId": "civet",
+    "brandName": "灵猫网络",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 14,
+    "editorialRank": 13,
+    "brandId": "flashleap",
+    "brandName": "闪跃 FlashLeap",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 15,
+    "editorialRank": 14,
+    "brandId": "kuajie",
+    "brandName": "跨界云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 16,
+    "editorialRank": 15,
+    "brandId": "sogo",
+    "brandName": "Sogo云",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 17,
+    "editorialRank": 16,
+    "brandId": "u1s1",
+    "brandName": "U1S1（有一说一）",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  },
+  {
+    "displayOrder": 18,
+    "editorialRank": 17,
+    "brandId": "v2yun",
+    "brandName": "唯兔云（V2云）",
+    "note": "委托方指定展示顺序（非实测性能榜）"
+  }
+]

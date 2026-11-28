@@ -1,0 +1,32 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+---
+
+<TopicLayout
+  title="稳定科学上网：连接质量与稳定性研究 - 科学上网"
+  h1="稳定科学上网与连接质量研究"
+  description="探讨网络连接稳定性的客观定义，分析本地网络质量、晚高峰拥塞、延迟抖动、丢包率以及可复现的长期稳定性评估方法。"
+  canonicalPath="/topics/stability/"
+  eyebrow="专题研究 01"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题研究', href: '/topics/' }, { label: '网络稳定性' }]}
+>
+  <TopicsSubNav currentPath="/topics/stability/" />
+
+  <div class="card" style="padding: 24px;">
+    <h2>什么是网络连接稳定性？</h2>
+    <p>
+      稳定性并非单纯的“能连上”或单次测速的最高峰值，而是指在较长时间跨度（包括日间低谷与<a href="/articles/peak-hour-network/">晚高峰网络</a> 20:00–23:00）内，连接保持低丢包率、低延迟抖动且不出现<a href="/articles/frequent-disconnections/">频繁掉线</a>的能力。
+    </p>
+    <h3>影响稳定性的四大环节</h3>
+    <ul>
+      <li><strong>本地接入质量：</strong>Wi-Fi 信号干扰、路由器性能老化或本地宽带波动会直接表现为代理掉线。</li>
+      <li><strong>国际出口与晚高峰拥塞：</strong>晚间娱乐与跨境访问集中时段，公共出口带宽容易出现丢包率飙升。</li>
+      <li><strong>服务端运维与负载均衡：</strong>节点频繁切换 IP、维护无公告或单节点过载会导致连接中断。</li>
+      <li><strong>客户端后台策略：</strong>移动端省电模式杀后台常被误判为服务端掉线。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      相关深度文章：<a href="/articles/evaluate-network-stability/">网络服务稳定性应如何评估？</a> · <a href="/articles/peak-hour-network/">晚高峰网络拥塞的原因与判断方法</a> · <a href="/articles/frequent-disconnections/">网络频繁掉线的常见原因</a> · <a href="/topics/">返回专题研究中心 →</a>
+    </p>
+  </div>
+</TopicLayout>

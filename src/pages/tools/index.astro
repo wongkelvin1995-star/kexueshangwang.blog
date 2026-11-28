@@ -1,0 +1,105 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="2026科学上网工具推荐：类型对比与选择指南 - 科学上网"
+  h1="科学上网工具推荐与类型对比"
+  description="客观对比传统 VPN 服务、代理订阅服务（机场）与独立代理客户端三类工具的技术机制、系统兼容性、隐私边界与选择依据。"
+  canonicalPath="/tools/"
+  eyebrow="工具研究"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '工具推荐' }]}
+  subNav={[
+    { label: '工具类型对比', href: '/tools/', active: true },
+    { label: '客户端研究中心', href: '/clients/' },
+    { label: '机场服务选型', href: '/recommend/' },
+    { label: '选型检查表', href: '/articles/tool-selection-checklist/' },
+  ]}
+>
+  <div class="callout">
+    <strong>研究原则说明：</strong>本站不制造缺乏可比实测数据的“工具性能排行榜”。选择工具前，应先区分“提供远程出口的服务”与“运行在本地的客户端软件”。
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>工具类别</th>
+          <th>代表形式</th>
+          <th>分流灵活性</th>
+          <th>使用门槛</th>
+          <th>主要适用场景</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>代理客户端 + 订阅服务</strong></td>
+          <td>Clash Verge、Shadowrocket、v2rayN、sing-box</td>
+          <td>高（支持按域名、IP、进程精细分流）</td>
+          <td>中等（需自行安装客户端并导入订阅）</td>
+          <td>日常高频跨境访问、AI办公、开发与多设备协同</td>
+        </tr>
+        <tr>
+          <td><strong>传统商业 VPN</strong></td>
+          <td>WireGuard / OpenVPN 官方一体化应用</td>
+          <td>较低（多数默认全局加密隧道）</td>
+          <td>较低（账号登录即可连接）</td>
+          <td>公共 Wi-Fi 加密防护、企业内网接入或特定地区加密需求</td>
+        </tr>
+        <tr>
+          <td><strong>浏览器扩展代理</strong></td>
+          <td>仅作用于浏览器流量的 SOCKS/HTTP 扩展</td>
+          <td>仅限浏览器内标签页</td>
+          <td>低</td>
+          <td>临时网页检索（无法接管桌面软件或命令行流量）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="tools-links-grid">
+    <a href="/articles/tool-selection-checklist/" class="card card-hover tool-link-card">
+      <h3>科学上网工具如何选择？需求与功能检查表</h3>
+      <p class="muted">从设备平台、预算周期、协议兼容与隐私要求四方面逐项核对。</p>
+    </a>
+    <a href="/articles/free-vs-paid-tools/" class="card card-hover tool-link-card">
+      <h3>免费与付费网络工具的成本及隐私差异</h3>
+      <p class="muted">剖析免费工具的带宽限制、稳定性瓶颈与潜在数据隐私风险。</p>
+    </a>
+    <a href="/articles/airport-vpn-proxy-differences/" class="card card-hover tool-link-card">
+      <h3>机场、VPN与代理客户端：三者有何区别？</h3>
+      <p class="muted">对比代理客户端、VPN 与订阅服务在架构、分流与计费上的差异。</p>
+    </a>
+    <a href="/articles/download-and-permission-safety/" class="card card-hover tool-link-card">
+      <h3>如何识别可疑下载链接及不必要的应用权限？</h3>
+      <p class="muted">核查开源仓库、数字签名、应用权限与软件来源安全边界。</p>
+    </a>
+  </section>
+</TopicLayout>
+
+<style>
+  .tools-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .tool-link-card {
+    padding: 20px;
+    color: var(--ink);
+  }
+  .tool-link-card h3 {
+    font-size: 1.08rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .tool-link-card p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+  @media (max-width: 767px) {
+    .tools-links-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="推广关系及推荐方法说明 - 科学上网"
+  h1="推广关系与商业披露"
+  description="如实披露科学上网（kexueshangwang.blog）与部分网络服务商之间的推广合作关系、链接标注规范与独立内容编辑边界。"
+  canonicalPath="/disclosure/"
+  eyebrow="透明披露"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '推广关系披露' }]}
+  subNav={[
+    { label: '关于本站', href: '/about/' },
+    { label: '联系与纠错', href: '/contact/' },
+    { label: '推广关系披露', href: '/disclosure/', active: true },
+    { label: '隐私政策', href: '/privacy/' },
+  ]}
+>
+  <div class="card" style="padding: 28px;">
+    <h2>商业与推广关系说明</h2>
+    <p>
+      科学上网（kexueshangwang.blog）是一个独立运营的中文网络技术知识博客。为了维持站点的持续内容研究与服务器维护，本站部分品牌档案及推荐页面中包含由合作方或服务商提供的专属推广链接（Affiliate Links）。
+    </p>
+    <ul>
+      <li><strong>佣金说明：</strong>当读者通过本站带有推广参数的链接注册或购买第三方服务时，本站可能会获得一定比例的推广佣金，这不会额外增加您的购买价格。</li>
+      <li><strong>链接规范：</strong>所有推广链接均严格设置 <code>rel="sponsored nofollow"</code> 及新窗口安全属性 <code>noopener</code>，并使用“前往品牌推广入口”等真实描述。</li>
+      <li><strong>独立性与客观边界：</strong>推广合作关系不构成对任何服务商安全性、稳定性或永久可用性的背书；编辑展示顺序（含飞V与浪网并列第六）为委托方指定顺序，不代表独立实测性能排名。</li>
+      <li><strong>历史资料说明：</strong>站内收录的18家品牌历史价格记录均标注检索时间与来源，实际价格与服务条款请以服务商当前结算页面为准。</li>
+    </ul>
+  </div>
+</TopicLayout>

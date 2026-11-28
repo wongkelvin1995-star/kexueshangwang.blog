@@ -1,0 +1,28 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+---
+
+<TopicLayout
+  title="高速科学上网：网络测速与性能研究 - 科学上网"
+  h1="高速科学上网与网络性能研究"
+  description="系统讲解下载速度、上传速度、带宽与吞吐量、延迟、抖动与丢包率的含义，以及可复现的科学测速记录规范。"
+  canonicalPath="/topics/performance/"
+  eyebrow="专题研究 02"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题研究', href: '/topics/' }, { label: '网络测速与性能' }]}
+>
+  <TopicsSubNav currentPath="/topics/performance/" />
+
+  <div class="card" style="padding: 24px;">
+    <h2>可复现测速记录的必备要素</h2>
+    <p>
+      脱离测试条件谈论“高速”没有参考价值。一份可核查的<a href="/articles/speed-testing/">网络速度测试</a>与<a href="/articles/latency-testing/">网络延迟测试</a>记录应当完整包含：<strong>测试时间（如 21:00 晚高峰）、测试地区、本地宽带运营商、接入方式（有线/Wi-Fi）、设备与客户端版本、目标测速服务器、测试方法及实际下载/上传/延迟/丢包结果</strong>。
+    </p>
+    <div class="callout">
+      <strong>数据真实性原则：</strong>本站不生成任何未经实际测量的虚假测速截图或品牌峰值排行榜，仅提供可复现的测试方法与<a href="/articles/latency-bandwidth-jitter-loss/">带宽、延迟、抖动与丢包</a>指标判读逻辑。
+    </div>
+    <p style="margin-bottom: 0;">
+      相关深度文章：<a href="/articles/speed-testing/">科学上网速度测试与可复现的测试方法</a> · <a href="/articles/latency-testing/">网络节点延迟如何测试及分析？</a> · <a href="/articles/slow-network/">科学上网速度慢怎么办？</a> · <a href="/topics/">返回专题研究中心 →</a>
+    </p>
+  </div>
+</TopicLayout>

@@ -1,0 +1,36 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="关于本站与编辑原则 - 科学上网"
+  h1="关于科学上网（NETWORK ONE）"
+  description="了解科学上网（kexueshangwang.blog）的站点定位、编辑原则、资料核验标准、商业披露与长期内容规划。"
+  canonicalPath="/about/"
+  eyebrow="站点说明"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '关于本站' }]}
+  subNav={[
+    { label: '关于本站', href: '/about/', active: true },
+    { label: '联系与纠错', href: '/contact/' },
+    { label: '推广关系披露', href: '/disclosure/' },
+    { label: '隐私政策', href: '/privacy/' },
+  ]}
+>
+  <div class="card" style="padding: 28px;">
+    <h2>我们的定位与核心价值</h2>
+    <p>
+      <strong>科学上网（NETWORK ONE）</strong>是一个专注于网络连接知识、网络技术原理、代理客户端研究、设备配置指南与网络安全边界的中文技术博客。我们的核心价值是：<strong>让复杂的网络技术，变得简单易懂。</strong>
+    </p>
+    <p>
+      本站不是任何第三方网络服务商的官方商城，也不销售自有代理订阅服务。所有内容均以公开技术文档、开源软件仓库及可追溯的历史资料为基础，帮助不同技术水平的读者系统理解网络原理与工具边界。
+    </p>
+
+    <h2>编辑与数据真实性原则</h2>
+    <ul>
+      <li><strong>不虚构测试数据：</strong>没有独立实测记录时，不编造网速、延迟、丢包率或全球节点数。</li>
+      <li><strong>区分编辑顺序与性能排名：</strong>18家服务商档案的展示顺序为委托方指定编辑顺序，不代表第三方性能榜。</li>
+      <li><strong>区分历史记录与当前报价：</strong>所有套餐价格均标注检索日期与来源，不将历史价格冒充当前结算价。</li>
+      <li><strong>如实披露推广关系：</strong>含佣金推广链接统一标注 <code>rel="sponsored nofollow"</code>，并在 <a href="/disclosure/">推广关系披露页</a> 完整说明。</li>
+    </ul>
+  </div>
+</TopicLayout>

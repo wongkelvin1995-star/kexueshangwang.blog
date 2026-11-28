@@ -1,0 +1,236 @@
+---
+import diagnosticRules from '@/data/diagnostic-rules.json';
+---
+
+<div class="card doctor-box" id="network-doctor">
+  <div class="doctor-header">
+    <div>
+      <span class="badge">交互式规则排查助手</span>
+      <h2>Network Doctor 网络问题诊断工具</h2>
+      <p class="muted">
+        选择您遇到的故障现象、设备系统与本地接入方式，获取分层检查顺序与对应技术文章。本工具基于规则式排查逻辑运行，不扫描您的设备或收集任何个人网络配置。
+      </p>
+    </div>
+  </div>
+
+  <div class="doctor-form">
+    <div class="form-group">
+      <label for="nd-fault">1. 选择故障类型</label>
+      <select id="nd-fault">
+        {diagnosticRules.faultTypes.map((f) => (
+          <option value={f.id}>{f.label}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="nd-os">2. 选择设备系统</label>
+      <select id="nd-os">
+        {Object.keys(diagnosticRules.osNotes).map((os) => (
+          <option value={os}>{os}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="nd-conn">3. 选择本地接入方式</label>
+      <select id="nd-conn">
+        {Object.keys(diagnosticRules.connectionNotes).map((conn) => (
+          <option value={conn}>{conn}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+
+  <div class="doctor-actions">
+    <button type="button" id="nd-run" class="btn btn-primary">生成排查方案</button>
+    <button type="button" id="nd-reset" class="btn btn-outline">重置选择</button>
+  </div>
+
+  <div id="nd-result" class="doctor-result" aria-live="polite"></div>
+
+  <div class="callout callout-warn doctor-privacy">
+    <strong>隐私与安全提示：</strong>切勿向任何网站、工具或公共论坛粘贴您的私人订阅链接、账号密码、API Key 或 Access Token。如需向服务商工单反馈，请先对配置文件中的敏感地址和密钥做脱敏处理。
+  </div>
+</div>
+
+<script define:vars={{ diagnosticRules }}>
+  const faultEl = document.getElementById('nd-fault');
+  const osEl = document.getElementById('nd-os');
+  const connEl = document.getElementById('nd-conn');
+  const runBtn = document.getElementById('nd-run');
+  const resetBtn = document.getElementById('nd-reset');
+  const resultEl = document.getElementById('nd-result');
+
+  function renderDiagnosis() {
+    if (!faultEl || !osEl || !connEl || !resultEl) return;
+    const fault = diagnosticRules.faultTypes.find((f) => f.id === faultEl.value) || diagnosticRules.faultTypes[0];
+    const osName = osEl.value;
+    const connName = connEl.value;
+    const osNote = diagnosticRules.osNotes[osName] || '';
+    const connNote = diagnosticRules.connectionNotes[connName] || '';
+
+    resultEl.innerHTML = `
+      <div class="diag-card">
+        <h3>诊断结果：${fault.label}（${osName} · ${connName}）</h3>
+        <div class="diag-grid">
+          <div>
+            <h4>建议检查顺序</h4>
+            <ol>${fault.steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+          </div>
+          <div>
+            <h4>常见原因</h4>
+            <ul>${fault.causes.map((c) => `<li>${c}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="diag-notes">
+          <p><strong>${osName} 系统说明：</strong>${osNote}</p>
+          <p><strong>${connName} 接入说明：</strong>${connNote}</p>
+          <p><strong>何时联系支持：</strong>若排除本地网络与系统时间后仍持续报错，请记录发生时间、系统版本及脱敏日志，联系客户端开源仓库（软件问题）或对应服务商工单（节点/账号问题）。</p>
+        </div>
+        <div class="diag-links">
+          <strong>推荐阅读：</strong>
+          ${fault.articles.map((a) => `<a href="${a.url}" class="diag-link">${a.title}</a>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  runBtn?.addEventListener('click', renderDiagnosis);
+  resetBtn?.addEventListener('click', () => {
+    if (faultEl) faultEl.selectedIndex = 0;
+    if (osEl) osEl.selectedIndex = 0;
+    if (connEl) connEl.selectedIndex = 0;
+    renderDiagnosis();
+  });
+
+  renderDiagnosis();
+</script>
+
+<style>
+  .doctor-box {
+    padding: 24px;
+    margin: 24px 0;
+  }
+
+  .doctor-header h2 {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .doctor-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .form-group select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .doctor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .diag-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .diag-card h3 {
+    margin-top: 0;
+    color: var(--primary);
+  }
+
+  .diag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 14px 0;
+  }
+
+  .diag-grid h4 {
+    margin: 0 0 8px;
+    font-size: 0.98rem;
+  }
+
+  .diag-grid ol,
+  .diag-grid ul {
+    margin: 0;
+    padding-left: 1.3rem;
+    font-size: 0.92rem;
+  }
+
+  .diag-grid li {
+    margin-bottom: 6px;
+  }
+
+  .diag-notes {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    font-size: 0.92rem;
+  }
+
+  .diag-notes p {
+    margin-bottom: 8px;
+  }
+
+  .diag-links {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.9rem;
+  }
+
+  .diag-link {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--icon-bg);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+
+  .doctor-privacy {
+    margin-top: 18px;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 767px) {
+    .doctor-box {
+      padding: 18px;
+    }
+    .doctor-form,
+    .diag-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

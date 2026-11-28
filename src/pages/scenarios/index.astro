@@ -1,0 +1,75 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="科学上网应用场景：AI、办公、学习与流媒体 - 科学上网"
+  h1="五大网络应用场景研究"
+  description="针对 AI 工具、海外流媒体、跨境办公、在线学习与海外游戏下载五大场景，分析网络带宽、延迟、地区政策与账户安全要求。"
+  canonicalPath="/scenarios/"
+  eyebrow="应用场景"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '使用场景' }]}
+  subNav={[
+    { label: '场景总览', href: '/scenarios/', active: true },
+    { label: 'AI 工具', href: '/scenarios/ai/' },
+    { label: '流媒体', href: '/scenarios/streaming/' },
+    { label: '海外办公', href: '/scenarios/work/' },
+    { label: '海外学习', href: '/scenarios/study/' },
+    { label: '游戏与下载', href: '/scenarios/gaming/' },
+  ]}
+>
+  <div class="scen-grid">
+    <a href="/scenarios/ai/" class="card card-hover scen-card">
+      <h2>AI 工具专题</h2>
+      <p class="muted">ChatGPT、Claude、Gemini 等平台对地区政策、IP纯净度与账号安全的要求。</p>
+    </a>
+    <a href="/scenarios/streaming/" class="card card-hover scen-card">
+      <h2>海外流媒体专题</h2>
+      <p class="muted">Netflix、YouTube 4K、Disney+、TikTok 的带宽吞吐量与流量预算估算。</p>
+    </a>
+    <a href="/scenarios/work/" class="card card-hover scen-card">
+      <h2>海外办公专题</h2>
+      <p class="muted">远程协同会议、GitHub 开发、跨境电商与企业数据安全边界。</p>
+    </a>
+    <a href="/scenarios/study/" class="card card-hover scen-card">
+      <h2>海外学习专题</h2>
+      <p class="muted">海外在线课程、学术数据库检索、视频教学稳定性与账号保护。</p>
+    </a>
+    <a href="/scenarios/gaming/" class="card card-hover scen-card">
+      <h2>游戏与下载专题</h2>
+      <p class="muted">Steam 大文件下载带宽需求与实时联机游戏对延迟、抖动、UDP 的要求。</p>
+    </a>
+  </div>
+  <section class="card" style="padding: 22px 24px; margin-top: 22px;">
+    <h2>热门场景深度文章</h2>
+    <p style="margin-bottom: 0;">
+      <a href="/articles/chatgpt-network/">ChatGPT 与 OpenAI 网络条件</a> · <a href="/articles/claude-network/">Claude 网络需求与账号安全</a> · <a href="/articles/gemini-network/">Gemini 网络与账号要求</a> · <a href="/articles/netflix-network/">Netflix 观看条件与带宽</a> · <a href="/articles/youtube-network/">YouTube 4K 码率与流量</a> · <a href="/topics/">返回专题研究中心 →</a>
+    </p>
+  </section>
+</TopicLayout>
+
+<style>
+  .scen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .scen-card {
+    padding: 22px 24px;
+    color: var(--ink);
+  }
+  .scen-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.18rem;
+    color: var(--primary);
+  }
+  .scen-card p {
+    margin: 0;
+    font-size: 0.94rem;
+  }
+  @media (max-width: 767px) {
+    .scen-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

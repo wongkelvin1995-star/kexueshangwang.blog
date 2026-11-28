@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import TopicLayout from '@/layouts/TopicLayout.astro';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const sorted = [...articles].sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+---
+
+<TopicLayout
+  title="科学上网历史文章归档 - 科学上网"
+  h1="文章归档"
+  description="按真实发布时间顺序浏览科学上网全部已发布原创技术文章。"
+  canonicalPath="/archives/"
+  eyebrow="时间归档"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '文章归档' }]}
+  subNav={[
+    { label: '全部文章', href: '/articles/' },
+    { label: '按分类浏览', href: '/categories/' },
+    { label: '按标签浏览', href: '/tags/' },
+    { label: '文章归档', href: '/archives/', active: true },
+  ]}
+>
+  <div class="card archive-box">
+    <ul class="archive-list">
+      {sorted.map((a) => (
+        <li>
+          <time datetime={a.data.publishedAt}>{a.data.publishedAt}</time>
+          <span class="badge">{a.data.category}</span>
+          <a href={`/articles/${a.data.slug || a.id}/`}>{a.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</TopicLayout>
+
+<style>
+  .archive-box {
+    padding: 24px;
+  }
+  .archive-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .archive-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+  .archive-list time {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .archive-list a {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .archive-list a:hover {
+    color: var(--primary);
+  }
+</style>

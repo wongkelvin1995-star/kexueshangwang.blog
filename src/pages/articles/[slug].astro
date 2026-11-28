@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((entry) => ({
+    params: { slug: entry.data.slug || entry.id },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+const slug = entry.data.slug || entry.id;
+
+const relatedPool = allArticles.filter((a) => (a.data.slug || a.id) !== slug);
+const explicitRelated = entry.data.relatedArticles
+  .map((relSlug) => relatedPool.find((a) => (a.data.slug || a.id) === relSlug))
+  .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+const fallbackRelated = relatedPool
+  .filter((a) => a.data.categorySlug === entry.data.categorySlug && !explicitRelated.includes(a))
+  .slice(0, Math.max(0, 4 - explicitRelated.length));
+
+const relatedArticles = [...explicitRelated, ...fallbackRelated].slice(0, 4).map((a) => ({
+  title: a.data.title,
+  slug: a.data.slug || a.id,
+  category: a.data.category,
+}));
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  slug={slug}
+  category={entry.data.category}
+  categorySlug={entry.data.categorySlug}
+  author={entry.data.author}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  softwareVersion={entry.data.softwareVersion}
+  operatingSystem={entry.data.operatingSystem}
+  verificationStatus={entry.data.verificationStatus}
+  evidenceType={entry.data.evidenceType}
+  affiliateDisclosure={entry.data.affiliateDisclosure}
+  sources={entry.data.sources}
+  headings={headings}
+  relatedArticles={relatedArticles}
+>
+  <Content />
+</ArticleLayout>

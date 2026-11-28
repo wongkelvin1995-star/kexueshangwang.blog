@@ -1,0 +1,39 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="Mac科学上网：网络工具与macOS使用指南 - 科学上网"
+  h1="macOS 科学上网指南"
+  description="解析 macOS（Intel 与 Apple Silicon）环境下的系统代理授权、Network Extension 网络扩展权限、Gatekeeper 签名校验及常见连接异常。"
+  canonicalPath="/devices/macos/"
+  eyebrow="macOS 专题"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '设备指南', href: '/devices/' },
+    { label: 'macOS' },
+  ]}
+  subNav={[
+    { label: '设备总览', href: '/devices/' },
+    { label: 'Windows', href: '/devices/windows/' },
+    { label: 'macOS', href: '/devices/macos/', active: true },
+    { label: 'Android', href: '/devices/android/' },
+    { label: 'iPhone / iOS', href: '/devices/ios/' },
+  ]}
+>
+  <div class="card" style="padding: 24px; margin-bottom: 20px;">
+    <h2>macOS 网络权限与安全机制</h2>
+    <p>
+      macOS 对网络底层接管有严格的沙盒与权限管理。修改系统 HTTP/SOCKS 代理通常需要管理员密码授权；而若要实现全局流量接管，则依赖系统的 <strong>Network Extension（网络扩展）</strong> 或基于 `utun` 的增强模式。
+    </p>
+    <h3>Mac 用户重点检查项</h3>
+    <ul>
+      <li><strong>芯片架构匹配：</strong>下载开源桌面客户端（如 Clash Verge Rev）时，需区分 Apple Silicon（arm64）与 Intel（x64）安装包。</li>
+      <li><strong>系统隐私授权：</strong>如系统提示“系统扩展已阻挡”，需前往“系统设置 → 隐私与安全性”核实软件来源后再决定是否允许，切勿轻易禁用 SIP（系统完整性保护）。</li>
+      <li><strong>iCloud 专用代理与浏览器冲突：</strong>部分系统网络特性或第三方安全过滤工具可能与代理客户端的本地 DNS 接管发生冲突。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      推荐阅读：<a href="/articles/macos-network-permissions/">macOS网络权限及连接异常检查</a> · <a href="/articles/clash-verge/">Clash Verge客户端功能及兼容性指南</a>
+    </p>
+  </div>
+</TopicLayout>

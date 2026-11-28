@@ -1,0 +1,34 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import NetworkDoctor from '@/components/NetworkDoctor.astro';
+---
+
+<TopicLayout
+  title="科学上网连接失败、速度慢及常见问题排查 - 科学上网"
+  h1="科学上网常见问题与故障排查"
+  description="提供可交互的 Network Doctor 网络诊断工具，按故障现象、设备系统与本地接入方式生成分层排查步骤，并连接相关技术指南。"
+  canonicalPath="/troubleshooting/"
+  eyebrow="故障排查"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '问题排查' }]}
+  subNav={[
+    { label: 'Network Doctor 诊断', href: '/troubleshooting/', active: true },
+    { label: '连接失败排查', href: '/articles/connection-failure-checklist/' },
+    { label: '速度慢分析', href: '/articles/slow-network/' },
+    { label: '故障复现指南', href: '/articles/reproducible-network-diagnostics/' },
+  ]}
+>
+  <NetworkDoctor />
+
+  <section class="card" style="padding: 24px; margin-top: 24px;">
+    <h2>核心故障排查指南</h2>
+    <ul style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px;">
+      <li><a href="/articles/connection-failure-checklist/">网络连接失败的分层排查思路</a></li>
+      <li><a href="/articles/slow-network/">科学上网速度慢怎么办？网络问题分析</a></li>
+      <li><a href="/articles/frequent-disconnections/">网络频繁掉线的常见原因</a></li>
+      <li><a href="/articles/dns-troubleshooting/">DNS解析异常的检查方法</a></li>
+      <li><a href="/articles/app-connection-issues/">为什么网速正常但应用访问仍可能失败？</a></li>
+      <li><a href="/articles/reproducible-network-diagnostics/">如何记录和复现网络故障以便获得支持？</a></li>
+      <li><a href="/topics/">返回 2026 网络技术专题研究中心 →</a></li>
+    </ul>
+  </section>
+</TopicLayout>

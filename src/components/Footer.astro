@@ -1,0 +1,136 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-title">科学上网 · NETWORK ONE</div>
+      <p class="footer-desc">
+        专注网络技术原理、客户端使用研究、多设备指南与隐私安全边界的中文技术博客。让复杂的网络技术，变得简单易懂。
+      </p>
+      <p class="footer-meta">内容核验更新：2026-11-27</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>核心栏目</h3>
+      <ul>
+        <li><a href="/wiki/">基础百科</a></li>
+        <li><a href="/beginner/">新手入门</a></li>
+        <li><a href="/tools/">工具推荐</a></li>
+        <li><a href="/clients/">客户端中心</a></li>
+        <li><a href="/devices/">设备指南</a></li>
+        <li><a href="/network/">网络原理</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>专题与工具</h3>
+      <ul>
+        <li><a href="/protocols/">网络协议</a></li>
+        <li><a href="/troubleshooting/">Network Doctor 诊断</a></li>
+        <li><a href="/plans/">套餐成本计算器</a></li>
+        <li><a href="/brands/">18家品牌档案</a></li>
+        <li><a href="/security/">网络安全</a></li>
+        <li><a href="/topics/">技术专题中心</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>站点信息与披露</h3>
+      <ul>
+        <li><a href="/about/">关于本站</a></li>
+        <li><a href="/contact/">联系与纠错</a></li>
+        <li><a href="/disclosure/">推广关系披露</a></li>
+        <li><a href="/privacy/">隐私政策</a></li>
+        <li><a href="/sitemap/">HTML 网站地图</a></li>
+        <li><a href="/articles/">全部原创文章</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© 2026 科学上网 · kexueshangwang.blog ｜ 理解网络 · 探索技术 · 安全连接</p>
+    <p class="footer-note">本站为网络技术知识博客，非第三方服务官方商城；部分品牌入口含推广链接，已按规范标注。</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 44px 0 28px;
+    margin-top: 40px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .footer-desc,
+  .footer-meta {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .footer-col h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-col a {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .footer-col a:hover {
+    color: var(--primary);
+  }
+
+  .footer-bottom {
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

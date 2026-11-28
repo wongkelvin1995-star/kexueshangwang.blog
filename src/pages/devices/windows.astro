@@ -1,0 +1,39 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="Windows科学上网指南与常见网络问题 - 科学上网"
+  h1="Windows 科学上网指南"
+  description="深入解析 Windows 10/11 下的系统代理（WinINet）与 TUN 虚拟网卡机制、管理员权限要求、防火墙放行及常用客户端选择。"
+  canonicalPath="/devices/windows/"
+  eyebrow="Windows 专题"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '设备指南', href: '/devices/' },
+    { label: 'Windows' },
+  ]}
+  subNav={[
+    { label: '设备总览', href: '/devices/' },
+    { label: 'Windows', href: '/devices/windows/', active: true },
+    { label: 'macOS', href: '/devices/macos/' },
+    { label: 'Android', href: '/devices/android/' },
+    { label: 'iPhone / iOS', href: '/devices/ios/' },
+  ]}
+>
+  <div class="card" style="padding: 24px; margin-bottom: 20px;">
+    <h2>Windows 代理机制核心特点</h2>
+    <p>
+      Windows 桌面环境下存在两种截然不同的流量接管方式：<strong>系统代理（System Proxy）</strong>与 <strong>TUN 虚拟网卡模式</strong>。常规浏览器（Chrome、Edge）会自动读取系统代理端口，但终端命令行（PowerShell、Git、Python pip）、部分游戏客户端或 UWP 应用往往忽略系统代理设置，此时需要应用内单独配置代理或启用 TUN 模式接管底层网卡流量。
+    </p>
+    <h3>常见权限与兼容问题</h3>
+    <ul>
+      <li><strong>TUN 模式权限：</strong>创建虚拟网卡通常需要管理员权限或安装客户端配套的系统服务（Service Mode）。</li>
+      <li><strong>端口冲突与杀毒软件：</strong>若同时运行多个代理软件或本地安全软件拦截了 7890/10808 等本地回环端口，会导致所有网页无法访问。</li>
+      <li><strong>异常退出残留：</strong>如果客户端崩溃未正常关闭系统代理，关闭软件后可能出现本地直连断网，需在“Windows 设置 → 网络和 Internet → 代理”中手动关闭手动代理开关。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      推荐阅读：<a href="/articles/windows-proxy-basics/">Windows系统代理与应用内代理的区别</a> · <a href="/articles/clash-verge/">Clash Verge客户端功能及兼容性指南</a> · <a href="/articles/v2rayn/">v2rayN客户端功能与版本研究</a>
+    </p>
+  </div>
+</TopicLayout>

@@ -1,0 +1,85 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import SecurityChecklist from '@/components/SecurityChecklist.astro';
+---
+
+<TopicLayout
+  title="科学上网安全吗？隐私保护与网络安全指南 - 科学上网"
+  h1="科学上网安全吗？隐私保护与安全边界"
+  description="客观解析网络代理与 VPN 的加密范围、隐私保护边界、软件安装来源校验、系统权限风险、私人订阅凭证保护以及服务商数据政策。"
+  canonicalPath="/security/"
+  eyebrow="网络安全中心"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '网络安全' }]}
+  subNav={[
+    { label: '网络安全中心', href: '/security/', active: true },
+    { label: '购买避坑风险', href: '/topics/purchase-risk/' },
+    { label: '隐私边界分析', href: '/articles/proxy-privacy-limits/' },
+    { label: '下载与权限安全', href: '/articles/download-and-permission-safety/' },
+  ]}
+>
+  <div class="callout callout-warn">
+    <strong>核心安全认知：</strong>使用 VPN 或加密代理<strong>不代表绝对匿名</strong>。加密连接仅保护传输链路不被同一局域网窃听，无法保证设备及所有应用绝对安全，也无法消除已登录账号与浏览器指纹的关联。
+  </div>
+
+  <div class="sec-grid">
+    <section class="card sec-card">
+      <h2>加密能保护什么？</h2>
+      <ul>
+        <li>防止公共 Wi-Fi（咖啡馆、酒店、机场等）同一局域网下的明文流量嗅探。</li>
+        <li>隐藏本地宽带运营商对目标域名与具体请求内容的直接明文可见性。</li>
+        <li>对目标网站隐藏用户的真实本地公网 IP 地址（替换为代理出口 IP）。</li>
+      </ul>
+    </section>
+
+    <section class="card sec-card">
+      <h2>加密不能保护什么？</h2>
+      <ul>
+        <li>无法阻止代理服务商本身记录连接时间、流量元数据或访问目标（除非有可审计的无日志架构）。</li>
+        <li>无法消除你在目标网站登录个人账号、保存 Cookie 或浏览器指纹产生的身份识别。</li>
+        <li>无法防御设备自身安装的恶意修改版客户端或过度授权软件带来的本地信息泄露。</li>
+      </ul>
+    </section>
+  </div>
+
+  <SecurityChecklist />
+
+  <section class="card" style="padding: 24px;">
+    <h2>网络安全必读文章</h2>
+    <ul style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px;">
+      <li><a href="/articles/proxy-privacy-limits/">网络代理能保护哪些隐私，又不能保护哪些？</a></li>
+      <li><a href="/articles/download-and-permission-safety/">如何识别可疑下载链接及不必要的应用权限？</a></li>
+      <li><a href="/articles/subscription-guide/">科学上网订阅链接是什么？管理及安全须知</a></li>
+      <li><a href="/articles/buying-guide/">2026科学上网购买指南与服务条款检查</a></li>
+    </ul>
+  </section>
+</TopicLayout>
+
+<style>
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+  }
+  .sec-card {
+    padding: 22px 24px;
+  }
+  .sec-card h2 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .sec-card ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.94rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  @media (max-width: 767px) {
+    .sec-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

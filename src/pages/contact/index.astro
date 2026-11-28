@@ -1,0 +1,35 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="联系与内容纠错 - 科学上网"
+  h1="联系与内容纠错"
+  description="欢迎向科学上网（kexueshangwang.blog）提交技术文档勘误、软件版本更新提示、失效链接报告或品牌资料核实补充。"
+  canonicalPath="/contact/"
+  eyebrow="反馈与纠错"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '联系与纠错' }]}
+  subNav={[
+    { label: '关于本站', href: '/about/' },
+    { label: '联系与纠错', href: '/contact/', active: true },
+    { label: '推广关系披露', href: '/disclosure/' },
+    { label: '隐私政策', href: '/privacy/' },
+  ]}
+>
+  <div class="card" style="padding: 28px;">
+    <h2>如何提交纠错与资料更新？</h2>
+    <p>
+      网络客户端版本、开源项目仓库地址与第三方服务商套餐政策均可能随时间变化。如果您发现本站存在以下情况，欢迎与我们联系核实：
+    </p>
+    <ul>
+      <li>文章中的开源客户端项目地址或系统权限说明已随新版操作系统更新而改变。</li>
+      <li>品牌档案中的历史价格记录需要补充最新的官方公开结算截图或条款来源。</li>
+      <li>页面存在死链、排版异常或无障碍访问障碍。</li>
+    </ul>
+
+    <div class="callout">
+      <strong>联系邮箱：</strong><code>editorial@kexueshangwang.blog</code><br />
+      <span class="muted">来信请附上对应页面 URL、问题描述及可核查的公开参考链接。为保护您的隐私，切勿在邮件中发送私人订阅链接、账号密码或支付凭证。</span>
+    </div>
+  </div>
+</TopicLayout>

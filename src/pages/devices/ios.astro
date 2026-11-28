@@ -1,0 +1,39 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+---
+
+<TopicLayout
+  title="iPhone科学上网：iOS网络工具与安全知识 - 科学上网"
+  h1="iPhone / iOS 科学上网指南"
+  description="讲解 iOS / iPadOS 的 App Store 分发机制、NEPacketTunnelProvider 网络描述文件权限、Shadowrocket 等工具的适用边界与账号安全。"
+  canonicalPath="/devices/ios/"
+  eyebrow="iOS 专题"
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '设备指南', href: '/devices/' },
+    { label: 'iPhone / iOS' },
+  ]}
+  subNav={[
+    { label: '设备总览', href: '/devices/' },
+    { label: 'Windows', href: '/devices/windows/' },
+    { label: 'macOS', href: '/devices/macos/' },
+    { label: 'Android', href: '/devices/android/' },
+    { label: 'iPhone / iOS', href: '/devices/ios/', active: true },
+  ]}
+>
+  <div class="card" style="padding: 24px; margin-bottom: 20px;">
+    <h2>iOS 网络扩展机制与 App Store 安全</h2>
+    <p>
+      在 iPhone 与 iPad 上，所有第三方网络代理客户端均需通过苹果官方 <strong>NetworkExtension（NEPacketTunnelProvider）</strong> 框架运行，并在首次连接时请求向系统添加“VPN 配置”描述文件。系统同一时间仅允许激活一个 VPN 配置。
+    </p>
+    <h3>iPhone 使用核心须知</h3>
+    <ul>
+      <li><strong>正规商店获取：</strong>iOS 客户端（如 Shadowrocket）需通过非中国大陆区 App Store 购买下载。切勿在他人设备或未知网站登录个人主 Apple ID，也不要在设备“设置”中随意开启他人的 iCloud 同步，以防设备被远程锁机。</li>
+      <li><strong>应用与订阅分离：</strong>App Store 购买的软件仅为本地客户端工具，不包含任何节点或流量服务。</li>
+      <li><strong>描述文件核查：</strong>仅授权来自 App Store 正规应用的 VPN 配置请求，谨慎安装来源不明的企业级签名或全局 MDM 描述文件。</li>
+    </ul>
+    <p style="margin-bottom: 0;">
+      推荐阅读：<a href="/articles/ios-network-profile/">iPhone网络配置文件及应用权限知识</a> · <a href="/articles/shadowrocket-guide/">Shadowrocket客户端选择、权限与安全指南</a>
+    </p>
+  </div>
+</TopicLayout>

@@ -1,0 +1,414 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NetworkHero from '@/components/NetworkHero.astro';
+import QuickCategoryNav from '@/components/QuickCategoryNav.astro';
+import FeaturedArticle from '@/components/FeaturedArticle.astro';
+import ArticleGrid from '@/components/ArticleGrid.astro';
+import Sidebar from '@/components/Sidebar.astro';
+import BrandShowcase from '@/components/BrandShowcase.astro';
+import faqData from '@/data/faq-data.json';
+
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const sorted = [...allArticles].sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+
+const featuredSlug = 'complete-beginner-guide';
+const featured = sorted.find((a) => (a.data.slug || a.id) === featuredSlug) || sorted[0];
+const latest = sorted
+  .filter((a) => (a.data.slug || a.id) !== (featured?.data.slug || featured?.id))
+  .slice(0, 8)
+  .map((a) => ({
+    title: a.data.title,
+    description: a.data.description,
+    category: a.data.category,
+    categorySlug: a.data.categorySlug,
+    publishedAt: a.data.publishedAt,
+    slug: a.data.slug || a.id,
+  }));
+
+const homeFaqs = faqData.filter((f) => f.page === 'home');
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="2026科学上网｜工具推荐、入门教程、网络原理与安全指南"
+  description="科学上网专注2026网络知识百科、科学上网工具研究、VPN与机场区别、Clash等客户端知识、Windows及手机设备教程、网络协议原理、连接故障排查与隐私安全，提供系统化、具有资料依据的网络学习和选购指南。"
+  canonicalPath="/"
+  jsonLd={faqSchema}
+>
+  <NetworkHero />
+
+  <div id="content" class="container home-grid">
+    <div class="home-main">
+      <QuickCategoryNav />
+
+      <BrandShowcase compactHome={true} />
+
+      {featured && (
+        <FeaturedArticle
+          title="2026科学上网完整入门指南：从概念到实际使用"
+          description={featured.data.description}
+          category={featured.data.category}
+          publishedAt={featured.data.publishedAt}
+          href={`/articles/${featured.data.slug || featured.id}/`}
+        />
+      )}
+
+      <ArticleGrid articles={latest} heading="最新文章" showMoreLink={true} />
+
+      <!-- 第七模块：系统学习路线 -->
+      <section class="card home-section" aria-label="系统学习路线">
+        <div class="home-section-head">
+          <div>
+            <span class="badge">Network Learning Path</span>
+            <h2>八阶段系统学习路线</h2>
+          </div>
+          <a href="/beginner/" class="btn btn-outline">进入学习中心 →</a>
+        </div>
+        <p class="muted">
+          从零基础概念到网络原理、客户端兼容、故障排查与隐私安全，本站将全部知识梳理为 8 个递进阶段，支持本地浏览器保存学习自检进度。
+        </p>
+        <div class="path-mini-grid">
+          <a href="/beginner/#level-1" class="mini-step"><strong>01 基础认知</strong><span>VPN、代理与订阅</span></a>
+          <a href="/beginner/#level-2" class="mini-step"><strong>02 工具认识</strong><span>主流客户端对比</span></a>
+          <a href="/beginner/#level-3" class="mini-step"><strong>03 设备指南</strong><span>桌面与移动端权限</span></a>
+          <a href="/beginner/#level-4" class="mini-step"><strong>04 网络原理</strong><span>DNS、TCP/UDP 与协议</span></a>
+          <a href="/beginner/#level-5" class="mini-step"><strong>05 性能研究</strong><span>延迟、带宽与丢包</span></a>
+          <a href="/beginner/#level-6" class="mini-step"><strong>06 故障排查</strong><span>分层诊断与复现</span></a>
+          <a href="/beginner/#level-7" class="mini-step"><strong>07 隐私安全</strong><span>来源校验与凭证保护</span></a>
+          <a href="/beginner/#level-8" class="mini-step"><strong>08 综合应用</strong><span>AI、办公与成本评估</span></a>
+        </div>
+      </section>
+
+      <!-- 第八模块：网络安全知识 -->
+      <section class="card home-section" aria-label="网络安全知识">
+        <div class="home-section-head">
+          <div>
+            <span class="badge">隐私与安全边界</span>
+            <h2>网络安全知识与购买风险</h2>
+          </div>
+          <a href="/security/" class="btn btn-outline">查看安全专题 →</a>
+        </div>
+        <p class="muted">
+          使用加密代理能够保护本地到代理节点之间的传输链路，但不等于绝对匿名。了解软件安装来源校验、系统权限管理、私人订阅凭证保护以及预付款风险，是安全使用网络工具的前提。
+        </p>
+        <div class="link-pills">
+          <a href="/articles/proxy-privacy-limits/" class="pill-link">网络代理的隐私保护边界</a>
+          <a href="/articles/download-and-permission-safety/" class="pill-link">识别可疑安装包与权限</a>
+          <a href="/articles/subscription-guide/" class="pill-link">订阅链接安全管理须知</a>
+          <a href="/topics/purchase-risk/" class="pill-link">购买避坑与预付款风险清单</a>
+        </div>
+      </section>
+
+      <!-- 第九模块：工具及套餐研究 -->
+      <section class="card home-section" aria-label="工具及套餐研究">
+        <div class="home-section-head">
+          <div>
+            <span class="badge">客观研究与工具</span>
+            <h2>客户端中心、品牌档案与成本研究</h2>
+          </div>
+          <a href="/clients/" class="btn btn-outline">客户端中心 →</a>
+        </div>
+        <p class="muted">
+          科学上网将客户端软件研究、18家服务商历史公开资料档案与同口径套餐成本计算分开呈现。所有历史价格仅供参考，实际价格与购买条件以服务商当前结算页为准；推广合作关系均如实披露。
+        </p>
+        <div class="research-grid">
+          <a href="/clients/" class="research-card">
+            <strong>Network Client Center</strong>
+            <span>8大客户端与核心兼容研究</span>
+          </a>
+          <a href="/troubleshooting/" class="research-card">
+            <strong>Network Doctor</strong>
+            <span>规则式网络故障诊断助手</span>
+          </a>
+          <a href="/plans/" class="research-card">
+            <strong>Cost Calculator</strong>
+            <span>月均与每GB套餐成本计算</span>
+          </a>
+          <a href="/brands/" class="research-card">
+            <strong>18家品牌档案</strong>
+            <span>36章节原始资料与历史记录</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 第十模块：重点 FAQ -->
+      <section class="home-faq" aria-label="常见问题解答">
+        <h2>常见问题解答（FAQ）</h2>
+        <div class="faq-list">
+          {homeFaqs.map((item) => (
+            <details class="card faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <Sidebar />
+  </div>
+</BaseLayout>
+
+<style>
+  .home-main {
+    min-width: 0;
+  }
+
+  .home-section {
+    margin-top: 28px;
+    padding: 24px;
+  }
+
+  .home-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .home-section-head h2 {
+    margin: 6px 0 0;
+  }
+
+  .path-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .mini-step {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .mini-step:hover {
+    background: var(--icon-bg);
+    border-color: var(--primary);
+  }
+
+  .mini-step strong {
+    font-size: 0.9rem;
+    color: var(--primary);
+  }
+
+  .mini-step span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .link-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .pill-link {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--icon-bg);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .pill-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .research-card {
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--ink);
+  }
+
+  .research-card:hover {
+    background: var(--icon-bg);
+    border-color: var(--primary);
+  }
+
+  .research-card strong {
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+
+  .research-card span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .home-brands-wrap {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .home-brands-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .home-brands-head h3 {
+    margin: 0;
+    font-size: 1.08rem;
+  }
+
+  .home-brands-note {
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+  }
+
+  .home-brands-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-brand-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+
+  .home-brand-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+
+  .hb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .hb-plans {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .hb-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hb-name:hover {
+    color: var(--primary);
+  }
+
+  .hb-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .hb-link {
+    color: var(--primary);
+  }
+
+  .hb-aff {
+    color: var(--muted);
+  }
+
+  .hb-aff:hover {
+    color: var(--primary);
+  }
+
+  .home-faq {
+    margin-top: 32px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    padding: 16px 20px;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .faq-item p {
+    margin: 12px 0 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .path-mini-grid,
+    .research-grid,
+    .home-brands-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .home-section {
+      padding: 18px;
+    }
+    .path-mini-grid,
+    .research-grid,
+    .home-brands-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

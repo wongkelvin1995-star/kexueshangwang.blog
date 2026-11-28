@@ -1,0 +1,33 @@
+---
+import TopicLayout from '@/layouts/TopicLayout.astro';
+import TopicsSubNav from '@/components/TopicsSubNav.astro';
+import SecurityChecklist from '@/components/SecurityChecklist.astro';
+---
+
+<TopicLayout
+  title="科学上网购买避坑与长期订阅风险指南 - 科学上网"
+  h1="科学上网购买避坑与风险检查清单"
+  description="系统梳理服务商信息透明度、年付预付款风险、虚假专线宣传、流量重置口径、退款条款与服务停止风险，并提供购前交互式检查清单。"
+  canonicalPath="/topics/purchase-risk/"
+  eyebrow="专题研究 06"
+  breadcrumbs={[{ label: '首页', href: '/' }, { label: '专题研究', href: '/topics/' }, { label: '购买风险' }]}
+>
+  <TopicsSubNav currentPath="/topics/purchase-risk/" />
+
+  <div class="card" style="padding: 24px; margin-bottom: 24px;">
+    <h2>购买前必须核查的 6 大常见风险</h2>
+    <ol style="margin: 0 0 14px; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 8px;">
+      <li><strong>大额年付预付款风险：</strong>长期预付虽折算月费较低，但一旦服务中断或线路变更，剩余周期往往难以追回。</li>
+      <li><strong>流量重置与倍率口径模糊：</strong>部分低价年付实际为“全年总量”而非“每月重置”，且高倍倍率节点会加速消耗额度。</li>
+      <li><strong>客户端兼容性未提前确认：</strong>购买后才发现服务商仅支持专用客户端或特定内核协议，导致现有设备无法导入。</li>
+      <li><strong>虚假专线与无限制宣传：</strong>“不限流量/不限设备”通常附带公平使用原则（FUP）或禁止多人共享限制。</li>
+      <li><strong>退款与升级条款缺失：</strong>下单前未确认是否支持按天退款、流量扣除规则及升级差价计算方式。</li>
+      <li><strong>推广链接与假冒域名混淆：</strong>谨防搜索引擎广告中的仿冒钓鱼站，付款前核对域名与交易凭证。</li>
+    </ol>
+    <p style="margin-bottom: 0;">
+      相关文章：<a href="/articles/buying-guide/">2026科学上网购买指南</a> · <a href="/articles/read-service-plan-terms/">如何阅读套餐条款</a> · <a href="/topics/">返回专题研究中心 →</a>
+    </p>
+  </div>
+
+  <SecurityChecklist />
+</TopicLayout>

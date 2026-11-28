@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ArticleGrid from '@/components/ArticleGrid.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  const tagMap = new Map<string, { label: string; items: typeof articles }>();
+
+  for (const a of articles) {
+    for (const t of a.data.tags) {
+      const slug = t.toLowerCase().replace(/\s+/g, '-');
+      const entry = tagMap.get(slug) || { label: t, items: [] };
+      entry.items.push(a);
+      tagMap.set(slug, entry);
+    }
+  }
+
+  return Array.from(tagMap.entries()).map(([slug, val]) => ({
+    params: { slug },
+    props: {
+      tagLabel: val.label,
+      tagSlug: slug,
+      items: val.items.map((a) => ({
+        title: a.data.title,
+        description: a.data.description,
+        category: a.data.category,
+        categorySlug: a.data.categorySlug,
+        publishedAt: a.data.publishedAt,
+        slug: a.data.slug || a.id,
+      })),
+    },
+  }));
+}
+
+const { tagLabel, tagSlug, items } = Astro.props;
+---
+
+<BaseLayout
+  title={`标签：${tagLabel} - 科学上网`}
+  description={`包含标签“${tagLabel}”的科学上网原创文章列表。`}
+  canonicalPath={`/tags/${tagSlug}/`}
+  noindex={true}
+>
+  <div class="container" style="padding: 28px 16px 48px;">
+    <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '文章标签', href: '/tags/' }, { label: tagLabel }]} />
+    <h1>标签：{tagLabel}</h1>
+    <ArticleGrid articles={items} heading={`相关文章（${items.length} 篇）`} showMoreLink={false} />
+  </div>
+</BaseLayout>

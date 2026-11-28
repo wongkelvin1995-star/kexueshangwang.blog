@@ -1,0 +1,192 @@
+<section class="network-hero" aria-label="网站主题概览">
+  <div class="hero-bg-glow" aria-hidden="true"></div>
+  <div class="hero-globe-wrap" aria-hidden="true">
+    <svg class="hero-globe" viewBox="0 0 560 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="globe-sphere" cx="50%" cy="45%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+          <stop offset="70%" stop-color="#00A9C9" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#0055AD" stop-opacity="0.02" />
+        </radialGradient>
+        <linearGradient id="orbit-line" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#10C9B3" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+
+      <!-- Soft background waves -->
+      <path d="M20 350 C140 310, 280 390, 540 320" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+      <path d="M40 380 C180 340, 320 405, 550 350" stroke="#10C9B3" stroke-opacity="0.22" stroke-width="1.2" />
+
+      <!-- Main translucent globe -->
+      <circle cx="340" cy="200" r="142" fill="url(#globe-sphere)" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5" />
+      <ellipse cx="340" cy="200" rx="70" ry="142" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" />
+      <ellipse cx="340" cy="200" rx="116" ry="142" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="1" />
+      <path d="M204 156 C275 135, 405 135, 476 156" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.2" />
+      <path d="M198 200 H482" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" />
+      <path d="M204 244 C275 265, 405 265, 476 244" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.2" />
+
+      <!-- Drifting network orbits -->
+      <ellipse class="orbit-ring" cx="340" cy="200" rx="188" ry="62" transform="rotate(-22 340 200)" stroke="url(#orbit-line)" stroke-width="1.6" stroke-dasharray="6 5" />
+      <ellipse class="orbit-ring-2" cx="340" cy="200" rx="176" ry="54" transform="rotate(18 340 200)" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2" stroke-dasharray="4 6" />
+
+      <!-- Decorative connection arcs & nodes -->
+      <path d="M242 150 Q320 90 422 145" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.4" />
+      <path d="M250 245 Q340 285 436 225" stroke="#10C9B3" stroke-opacity="0.65" stroke-width="1.4" />
+      <circle class="pulse-node" cx="242" cy="150" r="4.5" fill="#FFFFFF" />
+      <circle class="pulse-node" cx="422" cy="145" r="5" fill="#10C9B3" />
+      <circle class="pulse-node" cx="250" cy="245" r="4" fill="#00A9C9" />
+      <circle class="pulse-node" cx="436" cy="225" r="4.5" fill="#FFFFFF" />
+      <circle cx="342" cy="138" r="3.5" fill="#FFFFFF" fill-opacity="0.85" />
+      <circle cx="305" cy="212" r="3.5" fill="#10C9B3" fill-opacity="0.9" />
+    </svg>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">NETWORK ONE ULTIMATE</div>
+      <h1 class="hero-title">科学上网</h1>
+      <p class="hero-subtitle">科学上网综合终极旗舰</p>
+      <p class="hero-desc">系统整理网络知识、工具选择与多设备使用教程。</p>
+      <p class="hero-tags">基础知识 · 工具推荐 · 使用教程 · 网络安全</p>
+      <div class="hero-actions">
+        <a href="/#content" class="btn btn-hero-primary">开始阅读</a>
+        <a href="/beginner/" class="btn btn-hero-secondary">查看指南</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .network-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, var(--blue-deep) 0%, var(--primary) 42%, var(--cyan) 74%, var(--teal) 100%);
+    color: #FFFFFF;
+    min-height: 328px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bg-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 45%, rgba(255, 255, 255, 0.14), transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-globe-wrap {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(560px, 52vw);
+    opacity: 0.92;
+    pointer-events: none;
+  }
+
+  .hero-globe {
+    width: 100%;
+    height: auto;
+  }
+
+  .orbit-ring {
+    animation: orbit-float 16s ease-in-out infinite;
+    transform-origin: 340px 200px;
+  }
+
+  .pulse-node {
+    animation: node-pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes orbit-float {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes node-pulse {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.45; }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .hero-content {
+    max-width: 640px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.14);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    margin: 0 0 6px;
+    font-size: clamp(2.1rem, 4.5vw, 3.85rem);
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.12;
+  }
+
+  .hero-subtitle {
+    margin: 0 0 12px;
+    font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .hero-desc {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .hero-tags {
+    margin: 0 0 22px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.03em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-globe-wrap {
+      width: 360px;
+      right: -80px;
+      opacity: 0.45;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .network-hero {
+      min-height: 260px;
+    }
+    .hero-inner {
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+    .hero-globe-wrap {
+      width: 280px;
+      right: -60px;
+      opacity: 0.32;
+    }
+  }
+</style>

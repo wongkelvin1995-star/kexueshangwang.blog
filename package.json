@@ -11,6 +11,7 @@
     "import:brands": "node scripts/import-brand-md.mjs",
     "validate:all": "node scripts/validate-all.mjs",
     "search:index": "node scripts/generate-search-index.mjs",
+    "readme:sync": "node scripts/generate-readme-brands.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
